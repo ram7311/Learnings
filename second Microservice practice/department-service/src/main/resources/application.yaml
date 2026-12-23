@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: Department-Service
+  config:
+    import: "optional:configserver:http://localhost:8088" #importing the properties from config-server/config/Department-Service.yaml
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+
+

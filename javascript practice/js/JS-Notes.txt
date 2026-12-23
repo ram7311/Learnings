@@ -1,0 +1,7 @@
+The below concepts are exactly same like java
+---------------------------------------------
+conditional statements
+Ternary Operator
+switch
+String Handling
+method chaining .. like firstName.trim().charAt(0).toUpperCase()

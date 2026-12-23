@@ -1,0 +1,79 @@
+v1
+--
+
+🏧 ATM LLD – VERSION 1 (BEGINNER)
+🎯 Scope (what this version supports)
+
+Single ATM
+Single bank
+Withdraw cash
+PIN validation
+Balance check
+Cash availability check
+
+Classes & Responsibilities
+ATM --> withdraw functionality
+Account --> maintain balance, update when withdrawn
+CashDispenser --> maintain how much cash available, update the cash when withdrawn
+Card --> validate the pin, has account object to check balance & update when withdrawn
+
+
+v2
+--
+
+The REAL problem that appears (this is key)
+If we continue with the current ATM design and add:
+Withdraw
+Deposit
+Balance Enquiry
+Mini Statement
+
+Then ATM will start looking like this:
+
+public void withdraw(...) { ... }
+public void deposit(...) { ... }
+public void balanceEnquiry(...) { ... }
+public void miniStatement(...) { ... }
+
+so added TransactionFactory(factory design pattern)
+
+v3
+--
+
+STEP 1️⃣: Identify ATM States (BEGINNER SET)
+
+We’ll keep it minimal:
+
+IdleState
+    No card
+CardInsertedState
+    Card inserted, waiting for PIN
+AuthenticatedState
+    PIN validated, user can do transactions
+TransactionCompletedState
+    After withdraw
+
+v4
+--
+1️⃣ WHY Chain of Responsibility NOW?
+Look at your WithdrawTransaction today 👇
+
+if (account.getBalance() < amount) { ... }
+if (!dispenser.hasCash(amount)) { ... }
+if (!dispenser.isOperational()) { ... }
+
+What problem is coming?
+Validations keep increasing
+Order matters
+Code becomes long if-else chain
+Hard to add/remove rules
+👉 This is the exact pain point Chain of Responsibility solves.
+
+2️⃣ What this pattern means (very simply)
+
+Pass a request through a chain of checks.
+Each check decides whether to continue or stop.
+
+Balance Check → Cash Check → Dispenser Health → Execute Withdraw
+
+It's almost like singleLinked List

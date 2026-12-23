@@ -1,0 +1,833 @@
+---global
+git config --list 
+git config --global --edit
+
+git commit -v --> is to add git diff output to the commit message.
+git log -p --> To see the code changes between every commit.
+git log -2 --> To see latest 2 commits.
+git log --pretty=oneline --> to see every commit in a single line.
+git log --pretty=short   --> to see every commit with little more info
+git log --pretty=full   --> to see every commit with some little more info
+git log --pretty=fuller   --> to see every commit with more and more info
+
+P4merge
+-------
+This is to show the conflicts and difference in notepad(like winmerge) instead of cli
+
+download and install from https://www.perforce.com/downloads/visual-merge-tool
+need to configure P4merge to git so run below commands
+
+git config --global mergetool.keepBackup false
+---configure difftool:
+
+$ git config --global diff.tool p4merge
+
+$ git config --global difftool.p4merge.path "C:/Program Files/Perforce/p4merge.exe"
+
+$ git config --global difftool.prompt false
+
+---configure mergetool:
+
+$ git config --global merge.tool p4merge
+
+$ git config --global mergetool.p4merge.path "C:/Program Files/Perforce/p4merge.exe"
+
+$ git config --global mergetool.prompt false
+
+git difftool
+git mergetool
+
+-----create alias:
+
+CISCO+rpaditha@RamCG MINGW64 /C/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (hello)
+$ git config --global alias.allcommits "log --oneline --graph --all"
+
+CISCO+rpaditha@RamCG MINGW64 /C/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (hello)
+$ git allcommits
+* e97bced (HEAD -> hello) hello
+*   dc6660d (master) merged
+|\
+| * c9af61d yesterday added
+* | 553df8a daybeforeYESTERDAY added
+* | ce8cd9a Merge branch 'main-section' done
+|\|
+| * 3015b3e added today
+* | 3316758 added tomorrow
+|/
+* 9078f1a add new line in introduction.txt
+* 3c77d5a added nav bar
+* 5b8e856 (origin/master) First time sending my local project to github repository
+
+---rebase
+
+merge, rebase both do same work but rebase do merge with very less commits that's it. commands are same like merge 
+replace merge keyword with rebase keyword.
+git merge main-section
+git rebase main-section
+
+---stash .. it is recycle bin in git.
+
+git stash push
+git stash list
+git stash apply
+git stash apply stash@{1}
+git stash drop
+git stash pop
+git stash -u --> to send untracked files to recylebin 
+
+---clean
+It removes the untracked files
+
+git clean -f --> removes all untracked files, but not directories
+git clean -f -d --> removes all untracked files, directories too
+git clean -f -x --> removes all untracked files, files specified in .ignore file too
+git clean -f -n --> It doesn't remove any file it shows the list of files going to delete.
+
+--tag
+tag can be used at time of release to find out how many releases and diff between releases.
+
+
+git tag --> finds list of tags
+git tag V1.0 --> create new tag to latest commitID
+git tag -a V2.0 --> create new tag with some description
+git diff V1.0 V2.0 --> difference between this two tags
+git tag -a V3.0 d23gk331(commitID) --> create new tag for specific commit id.
+git tag -a V2.0 -f yu731kl22(new commitID) --> update tag from one commit to another commit
+
+git push origin V2.0 --> push V2.0 tag only
+git push origin --tags --> push all tags
+
+
+-------------------------------------------------------
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git version
+git version 2.43.0.windows.1
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --global -e
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --global user.name "Ram"
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --global user.email "ramkumar7311@gmail.com"
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --global -e
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --list
+diff.astextplain.textconv=astextplain
+filter.lfs.clean=git-lfs clean -- %f
+filter.lfs.smudge=git-lfs smudge -- %f
+filter.lfs.process=git-lfs filter-process
+filter.lfs.required=true
+http.sslbackend=openssl
+http.sslcainfo=C:/Program Files/Git/mingw64/etc/ssl/certs/ca-bundle.crt
+core.autocrlf=true
+core.fscache=true
+core.symlinks=false
+pull.rebase=false
+credential.helper=manager
+credential.https://dev.azure.com.usehttppath=true
+init.defaultbranch=master
+credential.https://sqbu-github.cisco.com.provider=github
+user.name=Ram
+user.email=ramkumar7311@gmail.com
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --global core.editor "notepad++.exe -multiInst -nosession"
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --global list
+error: key does not contain a section: list
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --global --list
+credential.https://sqbu-github.cisco.com.provider=github
+user.name=Ram
+user.email=ramkumar7311@gmail.com
+core.editor=notepad++.exe -multiInst -nosession
+
+CISCO+rpaditha@RamCG MINGW64 ~
+$ git config --global -e
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git
+$ git clone https://github.com/ram7311/learn-git.git
+Cloning into 'learn-git'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Receiving objects: 100% (3/3), done.
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git
+
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git (main)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git (main)
+$ git add README.md
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git (main)
+$ git commit -m "First commit"
+[main 055c300] First commit
+ 1 file changed, 2 insertions(+)
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git (main)
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git (main)
+$ git push
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 284 bytes | 284.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/ram7311/learn-git.git
+   5faa27e..055c300  main -> main
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git (main)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2
+$ git init
+Initialized empty Git repository in C:/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2/.git/
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        WallPaper.jpg
+        introduction.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git add introduction.txt WallPaper.jpg
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   WallPaper.jpg
+        new file:   introduction.txt
+
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git commit -m "First time sending my local project to github repository"
+[master (root-commit) 5b8e856] First time sending my local project to github repository
+ 2 files changed, 1 insertion(+)
+ create mode 100644 WallPaper.jpg
+ create mode 100644 introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git remote add origin https://github.com/ram7311/learn-git-2.git
+
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git push origin master
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 59.00 KiB | 19.67 MiB/s, done.
+Total 4 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/ram7311/learn-git-2.git
+ * [new branch]      master -> master
+
+
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch side-menu
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git log --oneline
+5b8e856 (HEAD -> master, origin/master, side-menu) First time sending my local project to github repository
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git checkout side-menu
+Switched to branch 'side-menu'
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git log --oneline
+5b8e856 (HEAD -> side-menu, origin/master, master) First time sending my local project to github repository
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ ls
+WallPaper.jpg  introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ vi nav_bar.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git status
+On branch side-menu
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        nav_bar.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git add nav_bar.txt
+warning: in the working copy of 'nav_bar.txt', LF will be replaced by CRLF the next time Git touches it
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git commit -m "added nav bar"
+[side-menu 3c77d5a] added nav bar
+ 1 file changed, 1 insertion(+)
+ create mode 100644 nav_bar.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git log -oneline
+fatal: unrecognized argument: -oneline
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git log --oneline
+3c77d5a (HEAD -> side-menu) added nav bar
+5b8e856 (origin/master, master) First time sending my local project to github repository
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ ls
+WallPaper.jpg  introduction.txt  nav_bar.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git status
+On branch side-menu
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git add introduction.txt
+warning: in the working copy of 'introduction.txt', LF will be replaced by CRLF the next time Git touches it
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git commit -m "add new line in introduction.txt"
+[side-menu 9078f1a] add new line in introduction.txt
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git status
+On branch side-menu
+nothing to commit, working tree clean
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git checkout
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (side-menu)
+$ git checkout master
+Switched to branch 'master'
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git merge side-menu
+Updating 5b8e856..9078f1a
+Fast-forward
+ introduction.txt | 3 ++-
+ nav_bar.txt      | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+ create mode 100644 nav_bar.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ cat introduction.txt
+Intro about the project.
+Added the new line here for merge.
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$  git branch -d side-menu
+Deleted branch side-menu (was 9078f1a).
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git log --oneline --graph --all
+* 9078f1a (HEAD -> master) add new line in introduction.txt
+* 3c77d5a added nav bar
+* 5b8e856 (origin/master) First time sending my local project to github repository
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch --merge
+* master
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch --no-merge
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch main-section
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch side-menu
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch main-section
+fatal: a branch named 'main-section' already exists
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch
+  main-section
+* master
+  side-menu
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch --no-merge
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch --merge
+  main-section
+* master
+  side-menu
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch -d side-menu
+Deleted branch side-menu (was 9078f1a).
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch
+  main-section
+* master
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git checkout main-section
+Switched to branch 'main-section'
+M       introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git status
+On branch main-section
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git checkout master
+Switched to branch 'master'
+M       introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch
+  main-section
+* master
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git checkout main-section
+Switched to branch 'main-section'
+M       introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git status
+On branch main-section
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git checkout master
+Switched to branch 'master'
+M       introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ vi introduction.txt
+
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ ^C
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git branch
+  main-section
+* master
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git checkout main-section
+Switched to branch 'main-section'
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git status
+On branch main-section
+nothing to commit, working tree clean
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git status
+On branch main-section
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git add introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git commit -m "added today"
+[main-section 3015b3e] added today
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git status
+On branch main-section
+nothing to commit, working tree clean
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (main-section)
+$ git checkout master
+Switched to branch 'master'
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git add introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git commit -m "added tomorrow"
+[master 3316758] added tomorrow
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git merge main-section
+Auto-merging introduction.txt
+CONFLICT (content): Merge conflict in introduction.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master|MERGING)
+$ git status
+On branch master
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master|MERGING)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master|MERGING)
+$ cat introduction.txt
+Intro about the project.
+<<<<<<< HEAD
+Added the new line here for merge. Tomorrow
+=======
+Added the new line here for merge. today
+>>>>>>> main-section
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master|MERGING)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master|MERGING)
+$ vi introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master|MERGING)
+$ git status
+On branch master
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master|MERGING)
+$ git add introduction.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master|MERGING)
+$ git commit
+[master ce8cd9a] Merge branch 'main-section' done
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ gut status
+bash: gut: command not found
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$
+
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        newFile.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git clean -f
+Removing newFile.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ mkdir newFolder
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ ls
+WallPaper.jpg  introduction.txt  job.txt  nav_bar.txt  newFolder/
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ vi newFolder/new.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        newFolder/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git clean -f
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        newFolder/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ ls
+WallPaper.jpg  introduction.txt  job.txt  nav_bar.txt  newFolder/
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git clean -f -d
+Removing newFolder/
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   introduction.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ ls
+WallPaper.jpg  introduction.txt  job.txt  nav_bar.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ vi he.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git clean -f -n
+Would remove he.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ ls
+WallPaper.jpg  he.txt  introduction.txt  job.txt  nav_bar.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ git clean -f
+Removing he.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-2 (master)
+$ ls
+WallPaper.jpg  introduction.txt  job.txt  nav_bar.txt
+
+
+
+* 04e7c69 (HEAD -> master, tag: V3.0) four
+* 26beca1 (tag: V2.0) three
+* c53d45a (tag: V1.0) second
+* 8f65077 first
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git diff V1.0 V2.0
+diff --git a/three.txt b/three.txt
+new file mode 100644
+index 0000000..b2cde18
+--- /dev/null
++++ b/three.txt
+@@ -0,0 +1 @@
++Three
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git tag -a V0.0 ^C
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git tag -a V0.0 8f65077
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git allcommits
+* 04e7c69 (HEAD -> master, tag: V3.0) four
+* 26beca1 (tag: V2.0) three
+* c53d45a (tag: V1.0) second
+* 8f65077 (tag: V0.0) first
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ vi three.txt
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git add .
+warning: in the working copy of 'three.txt', LF will be replaced by CRLF the next time Git touches it
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git commit -m "three updated"
+[master c519b82] three updated
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git allcommits
+* c519b82 (HEAD -> master) three updated
+* 04e7c69 (tag: V3.0) four
+* 26beca1 (tag: V2.0) three
+* c53d45a (tag: V1.0) second
+* 8f65077 (tag: V0.0) first
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git tag -a V1.0 -f c519b82
+Updated tag 'V1.0' (was c53d45a)
+
+CISCO+rpaditha@RamCG MINGW64 /c/MyPC/MyDetails/MyLearnings/Learn-git/learn-git-tags (master)
+$ git allcommits
+* c519b82 (HEAD -> master, tag: V1.0) three updated
+* 04e7c69 (tag: V3.0) four
+* 26beca1 (tag: V2.0) three
+* c53d45a second
+* 8f65077 (tag: V0.0) first

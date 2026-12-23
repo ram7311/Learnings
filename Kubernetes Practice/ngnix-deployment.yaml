@@ -1,0 +1,37 @@
+# Specifies the API version of the Kubernetes object.
+apiVersion: apps/v1
+
+# Declares the type of object being created — in this case, a Deployment.
+kind: Deployment
+
+# Metadata provides information like name, labels, etc.
+metadata:
+  # Name of the Deployment — used to refer to this Deployment.
+  name: nginx-deployment
+
+# Spec defines the desired state of the Deployment.
+spec:
+  # Number of pod replicas (i.e., how many copies of the pod you want).
+  replicas: 2
+
+  # Selector tells the Deployment which Pods it should manage.
+  selector:
+    matchLabels:
+      # This label must match the labels in the pod template below.
+      app: nginx
+
+  # Template defines the pod that will be created by the Deployment.
+  template:
+    metadata:
+      labels:
+        # The pod will be labeled with `app: nginx` — must match the selector above.
+        app: nginx
+
+    # Spec for the pod (just like a standalone Pod spec).
+    spec:
+      # List of containers to run in the pod.
+      containers:
+        - name: nginx                # Name of the container
+          image: nginx:1.21         # Docker image to use for this container
+          ports:
+            - containerPort: 80     # Port the container listens on (inside the pod)

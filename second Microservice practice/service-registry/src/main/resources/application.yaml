@@ -1,0 +1,15 @@
+
+
+server:
+  port: 8761 #default port
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false #don't connect to itself
+    fetch-registry: false #don't connect to itself
+    serviceUrl:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+spring:
+  application:
+    name: Service-Registry

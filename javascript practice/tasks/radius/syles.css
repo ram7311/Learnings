@@ -1,0 +1,19 @@
+h2{
+    font-size: xx-large;
+    color: rgb(8, 84, 124);
+}
+label{
+    color: brown;
+    font-weight: bold;
+}
+button {
+    padding: 10px 20px;
+    font-size: 13px;
+    color: #fff;
+    background-color: #4CAF50; /* Green */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  }

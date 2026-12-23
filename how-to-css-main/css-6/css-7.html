@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flexbox Example</title>
+  <style>
+    .bob1{
+      background-color: tomato;
+      opacity: 0.5;
+    }
+    .outline{
+      border: 2px solid grey;
+      outline: 20px dotted dodgerblue;
+      padding: 5px 20px;
+      
+    }
+    .fontfamily{
+      font-family: cursive;
+    }
+    i{
+      padding: 10px;
+      color: green;
+      
+    }
+    .float-to-right{
+      float: right;
+    }
+    nav{
+      background: linear-gradient(to right, rgb(168, 219, 28), rgb(17, 199, 102));
+    }
+    nav ul {
+      display: flex;
+    }
+    nav ul li{
+      list-style: none;
+      padding:10px 2px;
+      margin-right: 30px;
+
+    }
+    nav ul li a{
+      text-decoration: none;
+      color: white;
+      
+    }
+    .images{
+      border: 1px solid grey;
+      width: 250px;
+      float: left;
+      margin:10px;
+      transition: transform 0.2s ease;
+    }
+    .images p{
+      text-align: center;
+      font-family: cursive;
+    }
+    .images:hover{
+      cursor: pointer;
+      transform:  scale(1.9);
+    }
+    .img1{
+      border-radius: 8px;
+    }
+    .img2{
+      border-radius: 80%;
+    }
+
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+<body>
+
+  <!-- opacity -->
+<div class="bob1">
+  <h1>Hey Bob</h1>
+</div>
+ 
+<!-- CSS outline -->
+<p class="outline">This element has a 2px black border and a green outline with a width of 10px.</p>
+
+<p class="fontfamily">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat praesentium iste quisquam totam ex eos ipsam aliquid, error quod voluptate tempore tempora officiis deleniti deserunt explicabo blanditiis exercitationem. Aliquid, doloremque.</p>
+
+<i class="fa-solid fa-camera fa-5x"></i>
+
+<img class="float-to-right" src="https://images.pexels.com/photos/31581714/pexels-photo-31581714/free-photo-of-charming-blossoms-and-historic-rooftop-scene.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="" height="100" width="300">
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias impedit fugit dignissimos, sapiente quae ea quibusdam sunt laboriosam in doloribus, autem recusandae, porro aut tenetur ex sint reiciendis soluta explicabo.</p>
+
+<nav>
+<ul>
+  <li> <a href="#"> <i class="fa-solid fa-house"></i>Home</a> </li>
+  <li><a href="#"> <i class="fa-regular fa-address-card"></i>About</a> </li>
+  <li><a href="#"><i class="fa-solid fa-address-book"></i>Contact</a> </li>
+</ul>
+</nav>
+
+<div class="images">
+  <img src="https://images.pexels.com/photos/3680219/pexels-photo-3680219.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" width="250" height="200">
+  <p>Hello , its images page which image you are looking for</p>
+</div>
+
+<div class="images">
+  <img src="https://images.pexels.com/photos/3680219/pexels-photo-3680219.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" width="250" height="200">
+  <p>Hello , its images page which image you are looking for</p>
+</div>
+
+<div class="images">
+  <img src="https://images.pexels.com/photos/3680219/pexels-photo-3680219.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" width="250" height="200">
+  <p>Hello , its images page which image you are looking for</p>
+</div>
+
+<div class="images">
+  <img src="https://images.pexels.com/photos/3680219/pexels-photo-3680219.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" width="250" height="200">
+  <p>Hello , its images page which image you are looking for</p>
+</div>
+
+
+<img class="img1" src="https://images.pexels.com/photos/1264210/pexels-photo-1264210.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""  width="250" height="200">
+<img class="img2" src="https://images.pexels.com/photos/1264210/pexels-photo-1264210.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""  width="250" height="200">
+</body>
+</html>

@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: profiles-2
+  profiles:
+    active: prod
+
+
+
+---
+
+app:
+  database:
+    url: int-cloud://4404/int-meeshodb
+spring:
+  config:
+    activate:
+      on-profile: int
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: uat
+
+app:
+  database:
+    url: uat-cloud://5505/uat-meeshodb
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: prod
+app:
+  database:
+    url: prod-cloud://5505/prod-meeshodb

@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: api-gateway
+    #currently it's not working but this is the way to configure the api-gateway
+  cloud:
+    gateway:
+      routes:
+        -id: employee-service
+        uri: lb://employee-service
+        predicates:
+          - Path= /employee/**
+        -id: department-service
+        uri: lb://department-service
+        predicates:
+          - Path= /department/**
+server:
+  port: 8000
+management:
+  tracing:
+    sampling:
+      probability: 1.0

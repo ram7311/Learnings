@@ -1,0 +1,54 @@
+v1
+--
+🏧 ATM LLD – VERSION 1 (BEGINNER)
+🎯 Scope (what this version supports)
+
+Single ATM
+Single bank
+Withdraw cash
+PIN validation
+Balance check
+Cash availability check
+
+Classes & Responsibilities
+ATM --> withdraw functionality
+Account --> maintain balance, update when withdrawn
+CashDispenser --> maintain how much cash available, update the cash when withdrawn
+Card --> validate the pin, has account object to check balance & update when withdrawn
+
+
+v2
+--
+The REAL problem that appears (this is key)
+If we continue with the current ATM design and add:
+Withdraw
+Deposit
+Balance Enquiry
+Mini Statement
+
+Then ATM will start looking like this:
+
+public void withdraw(...) { ... }
+public void deposit(...) { ... }
+public void balanceEnquiry(...) { ... }
+public void miniStatement(...) { ... }
+
+so added TransactionFactory(factory design pattern)
+
+command pattern
+In your ATM design:
+WithdrawTransaction = a user action
+DepositTransaction = a user action
+BalanceEnquiryTransaction = a user action
+Each object represents:
+❝ An operation requested by the user ❞
+That is exactly the definition of Command.
+
+🔑 One-line difference (remember this)
+Strategy = “HOW to do the SAME thing” ex: parkinglot different price calculation based on car,bus,truck
+Command = “WHAT action to perform” ex:
+This one line clears 80% of confusion.
+
+“ATM transactions are Commands because they represent user actions.
+Strategies are used where the same operation is performed with different algorithms, such as fee or interest calculation.”
+

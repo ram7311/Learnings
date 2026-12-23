@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mariadb-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mariadb
+  template:
+    metadata:
+      labels:
+        app: mariadb
+    spec:
+      containers:
+        - name: mariadb
+          image: mariadb:10.11
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MARIADB_ROOT_PASSWORD
+              value: maria  
+          volumeMounts:
+            - name: mariadb-storage-v1
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: mariadb-storage-v1
+          persistentVolumeClaim:
+            claimName: mariadb-pvc1

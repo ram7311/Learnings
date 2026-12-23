@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:latest
+    container_name: mariadb_container
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: mariadb
+      MARIADB_DATABASE: ecomdb
+    ports:
+      - "3307:3306"
+    networks:
+      - ecom-network
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecom-backend-service
+    ports:
+      - "8080:8080"
+    networks:
+      - ecom-network
+    depends_on:
+      - db # Ensure the DB container starts first
+networks:
+  ecom-network:
+    driver: bridge

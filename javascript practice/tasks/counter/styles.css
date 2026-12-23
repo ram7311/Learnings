@@ -1,0 +1,36 @@
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    border: none;
+    border-radius: 19px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  button:hover {
+    background-color: #45a049; /* Darker green */
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  button:active {
+    transform: translateY(0);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  #dec{
+    background-color: red;
+  }
+  #inc{
+    background-color: #4CAF50;
+  }
+  #reset{
+    background-color: rgb(204, 204, 39);
+  }
+  
+  #counterL{
+    display: block;
+    font-size: 80px;
+    margin-left: 120px;
+}

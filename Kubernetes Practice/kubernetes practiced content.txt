@@ -1,0 +1,947 @@
+STEP-1: Pods
+********************************************************************************************************************************
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl version --client
+Client Version: v1.29.1
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl cluster-info
+Kubernetes control plane is running at https://kubernetes.docker.internal:6443
+
+CoreDNS is running at https://kubernetes.docker.internal:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get nodes
+NAME             STATUS   ROLES           AGE     VERSION
+docker-desktop   Ready    control-plane   6m58s   v1.29.1
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl run nginx-pod --image=nginx --port=80
+pod/nginx-pod created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME        READY   STATUS    RESTARTS   AGE
+nginx-pod   1/1     Running   0          14s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl describe pod nginx-pod
+Name:             nginx-pod
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             docker-desktop/192.168.65.3
+Start Time:       Wed, 09 Jul 2025 22:21:37 +0530
+Labels:           run=nginx-pod
+Annotations:      <none>
+Status:           Running
+IP:               10.1.0.6
+IPs:
+  IP:  10.1.0.6
+Containers:
+  nginx-pod:
+    Container ID:   docker://81a0baadff6a95e70c300011a4b0470e9ca51dd38d7c90d10b3f2fa68d0c6115
+    Image:          nginx
+    Image ID:       docker-pullable://nginx@sha256:93230cd54060f497430c7a120e2347894846a81b6a5dd2110f7362c5423b4abc
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Wed, 09 Jul 2025 22:21:41 +0530
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-2jrwl (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       True
+  ContainersReady             True
+  PodScheduled                True
+Volumes:
+  kube-api-access-2jrwl:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  20m   default-scheduler  Successfully assigned default/nginx-pod to docker-desktop
+  Normal  Pulling    20m   kubelet            Pulling image "nginx"
+  Normal  Pulled     19m   kubelet            Successfully pulled image "nginx" in 2.466s (2.466s including waiting)
+  Normal  Created    19m   kubelet            Created container nginx-pod
+  Normal  Started    19m   kubelet            Started container nginx-pod
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl logs nginx-pod
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2025/07/09 16:51:41 [notice] 1#1: using the "epoll" event method
+2025/07/09 16:51:41 [notice] 1#1: nginx/1.29.0
+2025/07/09 16:51:41 [notice] 1#1: built by gcc 12.2.0 (Debian 12.2.0-14+deb12u1)
+2025/07/09 16:51:41 [notice] 1#1: OS: Linux 5.15.133.1-microsoft-standard-WSL2
+
+2025/07/09 16:51:41 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+2025/07/09 16:51:41 [notice] 1#1: start worker processes
+2025/07/09 16:51:41 [notice] 1#1: start worker process 29
+2025/07/09 16:51:41 [notice] 1#1: start worker process 30
+2025/07/09 16:51:41 [notice] 1#1: start worker process 31
+2025/07/09 16:51:41 [notice] 1#1: start worker process 32
+2025/07/09 16:51:41 [notice] 1#1: start worker process 33
+2025/07/09 16:51:41 [notice] 1#1: start worker process 34
+2025/07/09 16:51:41 [notice] 1#1: start worker process 35
+2025/07/09 16:51:41 [notice] 1#1: start worker process 36
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl delete pod nginx-pod
+pod "nginx-pod" deleted
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+No resources found in default namespace.
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ ls
+nginx-pod.yaml
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl apply -f nginx-pod.yaml
+pod/nginx-pod created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME        READY   STATUS    RESTARTS   AGE
+nginx-pod   1/1     Running   0          2m26s
+
+STEP-2: Deployment
+********************************************************************************************************************************
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl create deployment nginx-deployment --image=nginx
+deployment.apps/nginx-deployment created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get deployments
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-deployment   1/1     1            1           16s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-6d6565499c-hbxkx   1/1     Running   0          23s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl expose deployment nginx-deployment --port=80 --type=NodePort
+service/nginx-deployment exposed
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get deployments
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-deployment   1/1     1            1           2m1s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-6d6565499c-hbxkx   1/1     Running   0          2m4s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get service nginx-deployment
+NAME               TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+nginx-deployment   NodePort   10.100.153.224   <none>        80:32453/TCP   85s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl scale deployment nginx-deployment --replicas=5
+deployment.apps/nginx-deployment scaled
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-6d6565499c-bc5gc   1/1     Running   0          20s
+nginx-deployment-6d6565499c-blt28   1/1     Running   0          20s
+nginx-deployment-6d6565499c-hbxkx   1/1     Running   0          5m18s
+nginx-deployment-6d6565499c-jvx9s   1/1     Running   0          20s
+nginx-deployment-6d6565499c-qg6sf   1/1     Running   0          20s
+
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED              STATUS              PORTS     NAMES
+db078c4c7f48   nginx     "/docker-entrypoint.…"   About a minute ago   Up About a minute             k8s_nginx_nginx-deployment-6d6565499c-jvx9s_default_a95fe79e-b984-4b85-8dda-0d0543c07ee1_0
+458bd0f359b7   nginx     "/docker-entrypoint.…"   About a minute ago   Up About a minute             k8s_nginx_nginx-deployment-6d6565499c-blt28_default_21046cc5-2015-4380-8c6c-8b8aeafd6da0_0
+c2ea7c2bbd36   nginx     "/docker-entrypoint.…"   About a minute ago   Up About a minute             k8s_nginx_nginx-deployment-6d6565499c-bc5gc_default_1bbf5ea3-3d0e-4b84-b2eb-faadcf96acf5_0
+1b870c0263f1   nginx     "/docker-entrypoint.…"   About a minute ago   Up About a minute             k8s_nginx_nginx-deployment-6d6565499c-qg6sf_default_72553691-a647-4c02-9a11-caa118550bb2_0
+58483de87734   nginx     "/docker-entrypoint.…"   6 minutes ago        Up 6 minutes                  k8s_nginx_nginx-deployment-6d6565499c-hbxkx_default_d195cdae-8cc2-4f0e-9073-5bb3297bb3e8_0
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl scale deployment nginx-deployment --replicas=1
+deployment.apps/nginx-deployment scaled
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-6d6565499c-hbxkx   1/1     Running   0          42m
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl set image deployment/nginx-deployment nginx=nginx:1.29-perl
+deployment.apps/nginx-deployment image updated
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-564b7f7655-pxj7n   1/1     Running   0          46s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl describe pod nginx-deployment-564b7f7655-pxj7n
+Name:             nginx-deployment-564b7f7655-pxj7n
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             docker-desktop/192.168.65.3
+Start Time:       Thu, 10 Jul 2025 13:55:15 +0530
+Labels:           app=nginx-deployment
+                  pod-template-hash=564b7f7655
+Annotations:      <none>
+Status:           Running
+IP:               10.1.0.17
+IPs:
+  IP:           10.1.0.17
+Controlled By:  ReplicaSet/nginx-deployment-564b7f7655
+Containers:
+  nginx:
+    Container ID:   docker://6b19c0cdf7eb30cb12d427f92a71696af7566d6a81c2a233feea0617ede15b00
+    Image:          nginx:1.29-perl
+    Image ID:       docker-pullable://nginx@sha256:ce68cae592d7e106982d88523362e215ae04d7cddd26ad572ebee2a3dd2efe33
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Thu, 10 Jul 2025 13:55:51 +0530
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-9cqsb (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       True
+  ContainersReady             True
+  PodScheduled                True
+Volumes:
+  kube-api-access-9cqsb:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  62s   default-scheduler  Successfully assigned default/nginx-deployment-564b7f7655-pxj7n to docker-desktop
+  Normal  Pulling    62s   kubelet            Pulling image "nginx:1.29-perl"
+  Normal  Pulled     27s   kubelet            Successfully pulled image "nginx:1.29-perl" in 35.02s (35.02s including waiting)
+  Normal  Created    27s   kubelet            Created container nginx
+  Normal  Started    27s   kubelet            Started container nginx
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl rollout status deployment/nginx-deployment
+deployment "nginx-deployment" successfully rolled out
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-564b7f7655-pxj7n   1/1     Running   0          2m5s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl rollout undo deployment/nginx-deployment
+deployment.apps/nginx-deployment rolled back
+
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-6d6565499c-thdf6   1/1     Running   0          9s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl describe pod nginx-deployment-6d6565499c-thdf6
+Name:             nginx-deployment-6d6565499c-thdf6
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             docker-desktop/192.168.65.3
+Start Time:       Thu, 10 Jul 2025 13:58:38 +0530
+Labels:           app=nginx-deployment
+                  pod-template-hash=6d6565499c
+Annotations:      <none>
+Status:           Running
+IP:               10.1.0.18
+IPs:
+  IP:           10.1.0.18
+Controlled By:  ReplicaSet/nginx-deployment-6d6565499c
+Containers:
+  nginx:
+    Container ID:   docker://e17ee7a9b0282e03f9d352c87f2d7cc992c7dbcd2ffce1e03ab408cababf162a
+    Image:          nginx
+    Image ID:       docker-pullable://nginx@sha256:93230cd54060f497430c7a120e2347894846a81b6a5dd2110f7362c5423b4abc
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Thu, 10 Jul 2025 13:58:42 +0530
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-fh655 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       True
+  ContainersReady             True
+  PodScheduled                True
+Volumes:
+  kube-api-access-fh655:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  21s   default-scheduler  Successfully assigned default/nginx-deployment-6d6565499c-thdf6 to docker-desktop
+  Normal  Pulling    20s   kubelet            Pulling image "nginx"
+  Normal  Pulled     17s   kubelet            Successfully pulled image "nginx" in 3.505s (3.505s including waiting)
+  Normal  Created    17s   kubelet            Created container nginx
+  Normal  Started    17s   kubelet            Started container nginx
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get deployments
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-deployment   1/1     1            1           50m
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl delete deployment nginx-deployment
+deployment.apps "nginx-deployment" deleted
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get deployments
+No resources found in default namespace.
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+No resources found in default namespace.
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ ls
+'kubernetes practiced content.txt'   nginx-pod.yaml   ngnix-deployment.yaml
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl apply -f ngnix-deployment.yaml
+deployment.apps/nginx-deployment created
+
+STEP-3: Services
+********************************************************************************************************************************
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ ls
+'kubernetes practiced content.txt'   ngnix-deployment.yaml
+ nginx-pod.yaml
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl apply -f ngnix-deployment.yaml
+deployment.apps/nginx-deployment created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get deployments
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-deployment   2/2     2            2           9s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                               READY   STATUS    RESTARTS   AGE nginx-deployment-76858866d-lsczp   1/1     Running   0          13s nginx-deployment-76858866d-nvt5v   1/1     Running   0          13s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl apply -f ngnix-service.yaml
+error: resource mapping not found for name: "ngnix-service" namespace: "" from "ngnix-service.yaml": no matches for kind "Service" in version "apps/v1"
+ensure CRDs are installed first
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl apply -f ngnix-service.yaml
+service/ngnix-service created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get svc
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+kubernetes         ClusterIP   10.96.0.1        <none>        443/TCP        16h
+nginx-deployment   NodePort    10.100.153.224   <none>        80:32453/TCP   107m
+ngnix-service      NodePort    10.99.7.180      <none>        80:30080/TCP   23s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ able to access this http://localhost:30080/
+'able' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ curl http://localhost:30080/
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.</p>
+
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+
+What is a Kubernetes Service?
+
+A Service provides a stable network endpoint to access Pods.
+Why needed?
+	Pods have dynamic IPs
+	Pods can die & recreate
+	Clients need one stable address
+	So Service = load balancer + stable IP
+
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: multi-port-pod
+spec:
+  containers:
+    - name: nginx
+      image: nginx
+      ports:
+        - containerPort: 80    # Container 1 listens on port 80
+    - name: api
+      image: my-api:latest
+      ports:
+        - containerPort: 8080  # Container 2 listens on port 8080
+		
+What happens here:
+
+The Pod gets one IP address (e.g., 10.0.1.25).
+
+Container 1 (nginx) listens on 10.0.1.25:80.
+
+Container 2 (api) listens on 10.0.1.25:8080.
+
+There’s no conflict because the ports are different, even though they share the same IP.
+
+STEP-4: ConfigMaps & Secrets
+********************************************************************************************************************************
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl apply -f app-config.yaml
+configmap/app-config created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl apply -f app-secret.yaml
+secret/my-secret created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get secrets
+NAME        TYPE     DATA   AGE
+my-secret   Opaque   2      115s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl apply -f app.yaml
+pod/app created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl get pods
+NAME                               READY   STATUS             RESTARTS   AGE
+app                                1/1     Running            0          10s
+config-demo                        0/1     ImagePullBackOff   0          21m
+nginx-deployment-76858866d-lsczp   1/1     Running            0          102m
+nginx-deployment-76858866d-nvt5v   1/1     Running            0          102m
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice
+λ kubectl exec app -it sh
+kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.
+/ # env
+KUBERNETES_SERVICE_PORT=443
+KUBERNETES_PORT=tcp://10.96.0.1:443
+NGINX_DEPLOYMENT_PORT_80_TCP_ADDR=10.100.153.224
+HOSTNAME=app
+NGINX_DEPLOYMENT_PORT_80_TCP_PORT=80
+NGINX_DEPLOYMENT_PORT_80_TCP_PROTO=tcp
+SHLVL=1
+HOME=/root
+NGNIX_SERVICE_PORT_80_TCP=tcp://10.99.7.180:80
+NGINX_DEPLOYMENT_PORT_80_TCP=tcp://10.100.153.224:80
+TERM=xterm
+KUBERNETES_PORT_443_TCP_ADDR=10.96.0.1
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+NGNIX_SERVICE_SERVICE_HOST=10.99.7.180
+KUBERNETES_PORT_443_TCP_PORT=443
+KUBERNETES_PORT_443_TCP_PROTO=tcp
+NGINX_DEPLOYMENT_SERVICE_HOST=10.100.153.224
+NGNIX_SERVICE_SERVICE_PORT=80
+NGNIX_SERVICE_PORT=tcp://10.99.7.180:80
+DB_PASS=password
+APP_MSG=Welcome to our app running in k8's
+KUBERNETES_SERVICE_PORT_HTTPS=443
+KUBERNETES_PORT_443_TCP=tcp://10.96.0.1:443
+APP_ENV=production
+KUBERNETES_SERVICE_HOST=10.96.0.1
+PWD=/
+NGNIX_SERVICE_PORT_80_TCP_ADDR=10.99.7.180
+NGINX_DEPLOYMENT_SERVICE_PORT=80
+NGINX_DEPLOYMENT_PORT=tcp://10.100.153.224:80
+DB_USER=username
+NGNIX_SERVICE_PORT_80_TCP_PORT=80
+NGNIX_SERVICE_PORT_80_TCP_PROTO=tcp
+
+STEP-5:volumes
+******************************************************************
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ ls                                                                                                                                    
+mariadb-deployment.yaml                                                                                                                 
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl apply -f mariadb-deployment.yaml                                                                                              
+deployment.apps/mariadb-deployment created                                                                                              
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl get pods                                                                                                                      
+NAME                                  READY   STATUS    RESTARTS   AGE                                                                  
+mariadb-deployment-65548b6489-7fjp6   1/1     Running   0          9s                                                        
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl exec mariadb-deployment-65548b6489-7fjp6 -it /bin/bash                                                                        
+kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.        
+root@mariadb-deployment-65548b6489-7fjp6:/# mysql -u root -p                                                                            
+Enter password:                                                                                                                         
+Welcome to the MariaDB monitor.  Commands end with ; or \g.                                                                             
+Your MariaDB connection id is 3                                                                                                         
+Server version: 10.11.14-MariaDB-ubu2204 mariadb.org binary distribution                                                                
+                                                                                                                                        
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.                                                                    
+                                                                                                                                        
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.                                                          
+                                                                                                                                        
+MariaDB [(none)]> show databases;                                                                                                       
++--------------------+                                                                                                                  
+| Database           |                                                                                                                  
++--------------------+                                                                                                                  
+| information_schema |                                                                                                                  
+| mysql              |                                                                                                                  
+| performance_schema |                                                                                                                  
+| sys                |                                                                                                                  
++--------------------+                                                                                                                  
+4 rows in set (0.001 sec)                                                                                                               
+                                                                                                                                        
+MariaDB [(none)]> create database mamu                                                                                                  
+    -> ;                                                                                                                                
+Query OK, 1 row affected (0.001 sec)                                                                                                    
+                                                                                                                                        
+MariaDB [(none)]> show databases;                                                                                                       
++--------------------+                                                                                                                  
+| Database           |                                                                                                                  
++--------------------+                                                                                                                  
+| information_schema |                                                                                                                  
+| mamu               |                                                                                                                  
+| mysql              |                                                                                                                  
+| performance_schema |                                                                                                                  
+| sys                |                                                                                                                  
++--------------------+                                                                                                                  
+5 rows in set (0.000 sec)                                                                                                               
+                                                                                                                                        
+MariaDB [(none)]> exit;                                                                                                                 
+Bye                                                                                                                                     
+root@mariadb-deployment-65548b6489-7fjp6:/# exit                                                                                        
+exit                                                                                                                                    
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl exec mariadb-deployment-65548b6489-7fjp6 -it /bin/bash                                                                        
+kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.        
+root@mariadb-deployment-65548b6489-7fjp6:/# ps aux                                    
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND                                                                
+mysql        1  0.1  1.7 996580 137188 ?       Ssl  12:34   0:00 mariadbd                                                               
+root        75  0.0  0.0   5048  3932 pts/0    Ss   12:36   0:00 /bin/bash                                                              
+root        83  0.0  0.0   7484  3280 pts/0    R+   12:36   0:00 ps aux                                                                 
+root@mariadb-deployment-65548b6489-7fjp6:/# kill 1      <---- to restart the container                                                   
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl get pods                                                                                                                      
+NAME                                  READY   STATUS      RESTARTS        AGE                                                           
+mariadb-deployment-65548b6489-7fjp6   0/1     Completed   1 (2m11s ago)   3m                                                            
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl exec mariadb-deployment-65548b6489-7fjp6 -it /bin/bash                                                                        
+kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.        
+root@mariadb-deployment-65548b6489-7fjp6:/# mysql -u root -p                                                                            
+Enter password:                                                                                                                         
+Welcome to the MariaDB monitor.  Commands end with ; or \g.                                                                             
+Your MariaDB connection id is 3                                                                                                         
+Server version: 10.11.14-MariaDB-ubu2204 mariadb.org binary distribution                                                                
+                                                                                                                                        
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.                                                                    
+                                                                                                                                        
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.                                                          
+                                                                                                                                        
+MariaDB [(none)]> show databases;                                                                                                       
++--------------------+                                                                                                                  
+| Database           |                                                                                                                  
++--------------------+                                                                                                                  
+| information_schema |                                                                                                                  
+| mamu               |                                                                                                                  
+| mysql              |                                                                                                                  
+| performance_schema |                                                                                                                  
+| sys                |                                                                                                                  
++--------------------+                                                                                                                  
+5 rows in set (0.000 sec)                                                                                                               
+                                                                                                                                        
+MariaDB [(none)]> ^DBye                                                                                                                 
+root@mariadb-deployment-65548b6489-7fjp6:/#                                                                                             
+exit                                                                                                                                    
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ ======================empdir is done, now hostPath  ===============                                                                   
+'empdir' is not recognized as an internal or external command,                                                                          
+operable program or batch file.                                                                                                         
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl get pods                                                                                                                      
+NAME                                  READY   STATUS    RESTARTS      AGE                                                               
+mariadb-deployment-65548b6489-7fjp6   1/1     Running   2 (11m ago)   14m                                                               
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl get deployment                                                                                                                
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE                                                                               
+mariadb-deployment   1/1     1            1           14m                                                                               
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl delete deployment mariadb-deployment                                                                                          
+deployment.apps "mariadb-deployment" deleted                                                                                            
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ ls                                                                                                                                    
+'mariadb-deployment-emptyDir copy.yaml'   mariadb-deployment-hostPath.yaml                                                              
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl apply -f mariadb-deployment-hostPath.yaml                                                                                     
+deployment.apps/mariadb-deployment created                                                                                              
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl get pods                                                                                                                      
+NAME                                 READY   STATUS    RESTARTS   AGE                                                                   
+mariadb-deployment-dc5c8cbc4-nn4cr   1/1     Running   0          6s                                                                    
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl exec mariadb-deployment-dc5c8cbc4-nn4cr -it /bin/bash                                                                         
+kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.        
+root@mariadb-deployment-dc5c8cbc4-nn4cr:/# mysql -u root -p                                                                             
+Enter password:                                                                                                                         
+Welcome to the MariaDB monitor.  Commands end with ; or \g.                                                                             
+Your MariaDB connection id is 3                                                                                                         
+Server version: 10.11.14-MariaDB-ubu2204 mariadb.org binary distribution                                                                
+                                                                                                                                        
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.                                                                    
+                                                                                                                                        
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.                                                          
+                                                                                                                                        
+MariaDB [(none)]> show databases;                                                                                                       
++--------------------+                                                                                                                  
+| Database           |                                                                                                                  
++--------------------+                                                                                                                  
+| information_schema |                                                                                                                  
+| mysql              |                                                                                                                  
+| performance_schema |                                                                                                                  
+| sys                |                                                                                                                  
++--------------------+                                                                                                                  
+4 rows in set (0.000 sec)                                                                                                               
+                                                                                                                                        
+MariaDB [(none)]> create database maamaa                                                                                                
+    -> ;                                                                                                                                
+Query OK, 1 row affected (0.000 sec)                                                                                                    
+                                                                                                                                        
+MariaDB [(none)]> show databases;                                                                                                       
++--------------------+                                                                                                                  
+| Database           |                                                                                                                  
++--------------------+                                                                                                                  
+| information_schema |                                                                                                                  
+| maamaa             |                                                                                                                  
+| mysql              |                                                                                                                  
+| performance_schema |                                                                                                                  
+| sys                |                                                                                                                  
++--------------------+                                                                                                                  
+5 rows in set (0.000 sec)                                                                                                               
+                                                                                                                                        
+MariaDB [(none)]> ^DBye                                                                                                                 
+root@mariadb-deployment-dc5c8cbc4-nn4cr:/#                                                                                              
+exit                                                                                                                                    
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl get pods                                                                                                                      
+NAME                                 READY   STATUS    RESTARTS   AGE                                                                   
+mariadb-deployment-dc5c8cbc4-nn4cr   1/1     Running   0          86s                                                                   
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl delete pod mariadb-deployment-dc5c8cbc4-nn4cr                                                                                 
+pod "mariadb-deployment-dc5c8cbc4-nn4cr" deleted                                                                                        
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl get pods                                                                                                                      
+NAME                                 READY   STATUS    RESTARTS   AGE                                                                   
+mariadb-deployment-dc5c8cbc4-r74gw   1/1     Running   0          3s                                                                    
+                                                                                                                                        
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume                                                                 
+λ kubectl exec mariadb-deployment-dc5c8cbc4-r74gw -it /bin/bash                                                                         
+kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.        
+root@mariadb-deployment-dc5c8cbc4-r74gw:/# mysql -u root -p                                                                             
+Enter password:                                                                                                                         
+Welcome to the MariaDB monitor.  Commands end with ; or \g.                                                                             
+Your MariaDB connection id is 3                                                                                                         
+Server version: 10.11.14-MariaDB-ubu2204 mariadb.org binary distribution                                                                
+                                                                                                                                        
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.                                                                    
+                                                                                                                                        
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.                                                          
+                                                                                                                                        
+MariaDB [(none)]> show databases;                                                                                                       
++--------------------+                                                                                                                  
+| Database           |                                                                                                                  
++--------------------+                                                                                                                  
+| information_schema |                                                                                                                  
+| maamaa             |                                                                                                                  
+| mysql              |                                                                                                                  
+| performance_schema |                                                                                                                  
+| sys                |                                                                                                                  
++--------------------+                                                                                                                  
+5 rows in set (0.000 sec)                                                                                                               
+
+
+
+
+STEP-5.1:PersistentVolume
+**********************************************************
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ ls
+mariadb-deployment-emptyDir.yaml  mariadb-deployment-hostPath.yaml  pv1.yaml
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl apply -f pv1.yaml
+The PersistentVolume "mariadb-pv1" is invalid: spec.nodeAffinity.required.nodeSelectorTerms[0].matchExpressions[0].operator: Invalid value: "in": not a valid selector operator
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl apply -f pv1.yaml
+persistentvolume/mariadb-pv1 created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl get PersistentVolumes
+NAME          CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+mariadb-pv1   5Gi        RWX            Retain           Available                          <unset>                          23s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ ls
+mariadb-deployment-emptyDir.yaml  mariadb-deployment-hostPath.yaml  pv1.yaml  pvc1.yaml
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl apply -f pvc1.yaml
+persistentvolumeclaim/mariadb-pvc1 created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl get pv
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM                  STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+mariadb-pv1                                5Gi        RWX            Retain           Available                                         <unset>                          4m57s
+pvc-91e5ff9a-4376-40c2-af21-586bb35e57bb   5Gi        RWX            Delete           Bound       default/mariadb-pvc1   hostpath       <unset>                          19s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ ls
+mariadb-deployment-emptyDir.yaml  mariadb-deployment-hostPath.yaml  mariadb-deployment-pvc1.yaml  pv1.yaml  pvc1.yaml
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl apply -f mariadb-deployment-pvc1.yaml
+Error from server (BadRequest): error when creating "mariadb-deployment-pvc1.yaml": Deployment in version "v1" cannot be handled as a Deployment: strict decoding error: unknown field "spec.template.spec.volumes[0].PersistentVolumeClaim"
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl apply -f mariadb-deployment-pvc1.yaml
+The Deployment "mariadb-deployment" is invalid: spec.template.spec.containers[0].volumeMounts[0].name: Not found: "mariadb-storage"
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl apply -f mariadb-deployment-pvc1.yaml
+deployment.apps/mariadb-deployment created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl get pods
+NAME                                 READY   STATUS    RESTARTS   AGE
+mariadb-deployment-f74545997-9d2ds   1/1     Running   0          5s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl exec mariadb-deployment-f74545997-9d2ds -it /bin/bash
+kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.
+root@mariadb-deployment-f74545997-9d2ds:/# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 3
+Server version: 10.11.14-MariaDB-ubu2204 mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.002 sec)
+
+MariaDB [(none)]> create database mamaOmama;
+Query OK, 1 row affected (0.011 sec)
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mamaOmama          |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.000 sec)
+
+MariaDB [(none)]> ^DBye
+root@mariadb-deployment-f74545997-9d2ds:/#
+exit
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl get pods
+NAME                                 READY   STATUS    RESTARTS   AGE
+mariadb-deployment-f74545997-9d2ds   1/1     Running   0          2m36s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl delete pod mariadb-deployment-f74545997-9d2ds
+pod "mariadb-deployment-f74545997-9d2ds" deleted
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl get pods
+NAME                                 READY   STATUS    RESTARTS   AGE
+mariadb-deployment-f74545997-wrnnq   1/1     Running   0          3s
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl exec mariadb-deployment-f74545997-wrnnq -it /bin/bash
+kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.
+root@mariadb-deployment-f74545997-wrnnq:/# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 3
+Server version: 10.11.14-MariaDB-ubu2204 mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+  MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mamaOmama          |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [(none)]> ^DBye
+root@mariadb-deployment-f74545997-wrnnq:/#
+exit
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl get pods
+NAME                                 READY   STATUS    RESTARTS   AGE
+mariadb-deployment-f74545997-wrnnq   1/1     Running   0          2m33s
+
+sSTEP-5.2:Storage class
+***************************************************************************************
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ ls
+mariadb-deployment-emptyDir.yaml  mariadb-deployment-hostPath.yaml  mariadb-deployment-pvc1.yaml  pv1.yaml  pvc1.yaml  storage-class.yaml
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl apply -f storage-class.yaml
+storageclass.storage.k8s.io/db-storage created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl get sc
+NAME                 PROVISIONER                RECLAIMPOLICY   VOLUMEBINDINGMODE   ALLOWVOLUMEEXPANSION   AGE
+db-storage           k8s.io/minikube-hostpath   Delete          Immediate           false                  15s
+hostpath (default)   docker.io/hostpath         Delete          Immediate           false                  91d
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ ls
+mariadb-deployment-emptyDir.yaml  mariadb-deployment-hostPath.yaml  mariadb-deployment-pvc1.yaml  pv1.yaml  pvc1.yaml  pvc2-with-storageclass.yaml  storage-class.yaml
+
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl apply -f pvc2-with-storageclass.yaml
+persistentvolumeclaim/mariadb-pvc2 created
+
+C:\MyPC\MyDetails\My Learnings July 2024\Kubernetes Practice\k8s-volume
+λ kubectl get pv
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM                  STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+mariadb-pv1                                5Gi        RWX            Retain           Available                                         <unset>                          41m 
+pvc-91e5ff9a-4376-40c2-af21-586bb35e57bb   5Gi        RWX            Delete           Bound       default/mariadb-pvc1   hostpath       <unset>                          36m <------ created automatically when we create PVC because of storage class 
+
+AWS
+ramaws
+Ramkumar@4422
+
+udemy
+AWS Cloud Architecture For Java Spring Boot Developers
+
+https://capgemini.udemy.com/course/devops-tools-and-aws-for-java-microservice-developers/  learn jenkins from here
+
+
+http://ec2-16-171-22-203.eu-north-1.compute.amazonaws.com:80

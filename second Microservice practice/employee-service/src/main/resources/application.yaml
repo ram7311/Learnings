@@ -1,0 +1,24 @@
+logging:
+  file:
+    path: /
+    name: log.txt
+
+spring:
+  application:
+    name: employee-service
+  config:
+    import: "optional:configserver:http://localhost:8088"
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+
+department:
+  base:
+    url: http://localhost:8001/department

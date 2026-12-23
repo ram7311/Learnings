@@ -1,0 +1,8 @@
+default security
+username: user
+password will be generated in the console like below
+Using generated security password: 14fbae8b-a203-4a6c-868e-236830e743fb
+basic security
+basic security with db
+jwt security
+

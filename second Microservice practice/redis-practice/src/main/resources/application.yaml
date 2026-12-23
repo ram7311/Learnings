@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: redis-practice
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+  data:
+    redis:
+      host: localhost
+      port: 6379

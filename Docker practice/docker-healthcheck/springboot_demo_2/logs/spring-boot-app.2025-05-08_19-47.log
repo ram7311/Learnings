@@ -1,0 +1,18 @@
+[36m2025-05-08 19:47:21.497[0;39m [main] [34mINFO [0;39m [32mc.b.s.SpringbootDemo2Application[0;39m - Starting SpringbootDemo2Application using Java 17.0.10 with PID 8216 (C:\MyPC\MyDetails\Thoughts\GTIT Repos\VIT\springboot_demo_2\target\classes started by rpaditha in C:\MyPC\MyDetails\Thoughts\GTIT Repos\VIT\springboot_demo_2)
+[36m2025-05-08 19:47:21.506[0;39m [main] [34mINFO [0;39m [32mc.b.s.SpringbootDemo2Application[0;39m - No active profile set, falling back to 1 default profile: "default"
+[36m2025-05-08 19:47:22.906[0;39m [main] [34mINFO [0;39m [32mo.s.b.w.e.t.TomcatWebServer[0;39m - Tomcat initialized with port 8080 (http)
+[36m2025-05-08 19:47:22.920[0;39m [main] [34mINFO [0;39m [32mo.a.c.h.Http11NioProtocol[0;39m - Initializing ProtocolHandler ["http-nio-8080"]
+[36m2025-05-08 19:47:22.921[0;39m [main] [34mINFO [0;39m [32mo.a.c.c.StandardService[0;39m - Starting service [Tomcat]
+[36m2025-05-08 19:47:22.922[0;39m [main] [34mINFO [0;39m [32mo.a.c.c.StandardEngine[0;39m - Starting Servlet engine: [Apache Tomcat/10.1.40]
+[36m2025-05-08 19:47:22.991[0;39m [main] [34mINFO [0;39m [32mo.a.c.c.C.[.[.[/][0;39m - Initializing Spring embedded WebApplicationContext
+[36m2025-05-08 19:47:22.992[0;39m [main] [34mINFO [0;39m [32mo.s.b.w.s.c.ServletWebServerApplicationContext[0;39m - Root WebApplicationContext: initialization completed in 1419 ms
+[36m2025-05-08 19:47:23.194[0;39m [main] [34mINFO [0;39m [32mc.b.s.log.Test[0;39m - I am INFO log LEVEL
+[36m2025-05-08 19:47:23.194[0;39m [main] [31mWARN [0;39m [32mc.b.s.log.Test[0;39m - I am WARN log LEVEL
+[36m2025-05-08 19:47:23.194[0;39m [main] [1;31mERROR[0;39m [32mc.b.s.log.Test[0;39m - I am ERROR log LEVEL
+[36m2025-05-08 19:47:23.783[0;39m [main] [34mINFO [0;39m [32mo.s.b.a.e.w.EndpointLinksResolver[0;39m - Exposing 16 endpoints beneath base path '/actuator'
+[36m2025-05-08 19:47:23.841[0;39m [main] [34mINFO [0;39m [32mo.a.c.h.Http11NioProtocol[0;39m - Starting ProtocolHandler ["http-nio-8080"]
+[36m2025-05-08 19:47:23.863[0;39m [main] [34mINFO [0;39m [32mo.s.b.w.e.t.TomcatWebServer[0;39m - Tomcat started on port 8080 (http) with context path '/'
+[36m2025-05-08 19:47:23.882[0;39m [main] [34mINFO [0;39m [32mc.b.s.SpringbootDemo2Application[0;39m - Started SpringbootDemo2Application in 3.102 seconds (process running for 3.819)
+[36m2025-05-08 19:47:24.203[0;39m [RMI TCP Connection(3)-192.168.1.45] [34mINFO [0;39m [32mo.a.c.c.C.[.[.[/][0;39m - Initializing Spring DispatcherServlet 'dispatcherServlet'
+[36m2025-05-08 19:47:24.203[0;39m [RMI TCP Connection(3)-192.168.1.45] [34mINFO [0;39m [32mo.s.w.s.DispatcherServlet[0;39m - Initializing Servlet 'dispatcherServlet'
+[36m2025-05-08 19:47:24.205[0;39m [RMI TCP Connection(3)-192.168.1.45] [34mINFO [0;39m [32mo.s.w.s.DispatcherServlet[0;39m - Completed initialization in 2 ms

@@ -1,0 +1,566 @@
+Reference from: https://www.youtube.com/watch?v=n2HHAvpn6Jo&t=682s
+-----------------------------------
+below commands to run the containers
+------------------------------------
+
+C:\MyPC\MyDetails\MyLearnings>docker network create somenetwork
+7b990b27812458f35c18097249f9af8cb5609a15510f6fd6634256c551b29a12
+
+C:\MyPC\MyDetails\MyLearnings>docker run -d --name elasticsearch --net somenetwork -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" elasticsearch:tag
+Unable to find image 'elasticsearch:tag' locally
+docker: Error response from daemon: manifest for elasticsearch:tag not found: manifest unknown: manifest unknown.
+See 'docker run --help'.
+
+C:\MyPC\MyDetails\MyLearnings>docker images
+REPOSITORY                                      TAG                                                                       IMAGE ID       CREATED         SIZE
+openzipkin/zipkin                               latest                                                                    3870359feff3   5 weeks ago     181MB
+docker.elastic.co/kibana/kibana                 sha256-eb1acf7eddbbe96c556ffaed0bb0ec7a238f46c6f98e8325bc475d29584527df   fc59804f43ae   2 months ago    1.07GB
+docker.elastic.co/logstash/logstash             sha256-ed105c3b6c0247cd0902d9376870a4aa033b75c42b8bd2e54052fafb8e912e76   bd92175b1cf6   2 months ago    856MB
+docker.elastic.co/elasticsearch/elasticsearch   sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6   ae392eae3103   3 months ago    1.23GB
+image_atlas_cassandra                           latest                                                                    ce01c1a0bf4c   4 months ago    377MB
+cassandra                                       latest                                                                    757f2ed10ec0   4 months ago    354MB
+redis                                           latest                                                                    d1397258b209   5 months ago    138MB
+hello-world                                     latest                                                                    d2c94e258dcb   14 months ago   13.3kB
+image_atlas_redis                               latest                                                                    74e639e52682   8 years ago     109MB
+redis                                           3.0.3                                                                     a70b69767606   8 years ago     109MB
+redis                                           3.0.0                                                                     6b81c9436dd1   9 years ago     111MB
+
+C:\MyPC\MyDetails\MyLearnings>docker run -d --name elasticsearch --net somenetwork -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6
+Unable to find image 'elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6' locally
+docker: Error response from daemon: manifest for elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6 not found: manifest unknown: manifest unknown.
+See 'docker run --help'.
+
+C:\MyPC\MyDetails\MyLearnings>
+
+C:\MyPC\MyDetails\MyLearnings>docker run -d --name elasticsearch --net somenetwork -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" elasticsearch:ae392eae3103
+Unable to find image 'elasticsearch:ae392eae3103' locally
+docker: Error response from daemon: manifest for elasticsearch:ae392eae3103 not found: manifest unknown: manifest unknown.
+See 'docker run --help'.
+
+C:\MyPC\MyDetails\MyLearnings>docker run -d --name elasticsearch --net somenetwork -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" elasticsearch:3
+Unable to find image 'elasticsearch:3' locally
+docker: Error response from daemon: manifest for elasticsearch:3 not found: manifest unknown: manifest unknown.
+See 'docker run --help'.
+
+C:\MyPC\MyDetails\MyLearnings>docker run -d --name elasticsearch --net somenetwork -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6
+724f769cf5a3a55b8d116f3cd88cf4668b3b05d46466436e6566ef73ef67725a
+
+C:\MyPC\MyDetails\MyLearnings>docker ps
+CONTAINER ID   IMAGE
+  COMMAND                  CREATED         STATUS         PORTS                                            NAMES
+724f769cf5a3   docker.elastic.co/elasticsearch/elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6   "/bin/tini -- /usr/l…"   5 seconds ago   Up 3 seconds   0.0.0.0:9200->9200/tcp, 0.0.0.0:9300->9300/tcp   elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker exec -it elasticsearch bash
+elasticsearch@724f769cf5a3:~$ ls
+LICENSE.txt  NOTICE.txt  README.asciidoc  bin  config  data  jdk  lib  logs  modules  plugins
+elasticsearch@724f769cf5a3:~$
+elasticsearch@724f769cf5a3:~$ cd config/
+elasticsearch@724f769cf5a3:~/config$ ls
+certs                              elasticsearch.keystore  jvm.options    log4j2.file.properties  role_mapping.yml  users
+elasticsearch-plugins.example.yml  elasticsearch.yml       jvm.options.d  log4j2.properties       roles.yml         users_roles
+elasticsearch@724f769cf5a3:~/config$ vi elasticsearch.yml
+bash: vi: command not found
+elasticsearch@724f769cf5a3:~/config$ cat elasticsearch.yml
+cluster.name: "docker-cluster"
+network.host: 0.0.0.0
+
+#----------------------- BEGIN SECURITY AUTO CONFIGURATION -----------------------
+#
+# The following settings, TLS certificates, and keys have been automatically
+# generated to configure Elasticsearch security features on 02-07-2024 14:42:43
+#
+# --------------------------------------------------------------------------------
+
+# Enable security features
+xpack.security.enabled: true
+
+xpack.security.enrollment.enabled: true
+
+# Enable encryption for HTTP API client connections, such as Kibana, Logstash, and Agents
+xpack.security.http.ssl:
+  enabled: true
+  keystore.path: certs/http.p12
+
+# Enable encryption and mutual authentication between cluster nodes
+xpack.security.transport.ssl:
+  enabled: true
+  verification_mode: certificate
+  keystore.path: certs/transport.p12
+  truststore.path: certs/transport.p12
+#----------------------- END SECURITY AUTO CONFIGURATION -------------------------
+elasticsearch@724f769cf5a3:~/config$
+elasticsearch@724f769cf5a3:~/config$
+elasticsearch@724f769cf5a3:~/config$ pwd
+/usr/share/elasticsearch/config
+elasticsearch@724f769cf5a3:~/config$ exit
+exit
+
+C:\MyPC\MyDetails\MyLearnings>docker cp elasticsearch:/config/elasticsearch.yaml .
+Error response from daemon: Could not find the file /config/elasticsearch.yaml in container elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker cp elasticsearch:/config/elasticsearch.yml .
+Error response from daemon: Could not find the file /config/elasticsearch.yml in container elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker cp elasticsearch:/usr/src/config/elasticsearch.yml .
+Error response from daemon: Could not find the file /usr/src/config/elasticsearch.yml in container elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker cp elasticsearch:/usr/src/app/config/elasticsearch.yml .
+Error response from daemon: Could not find the file /usr/src/app/config/elasticsearch.yml in container elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker exec -it elasticsearch bash
+elasticsearch@724f769cf5a3:~$ pwd
+/usr/share/elasticsearch
+elasticsearch@724f769cf5a3:~$ cd config/
+elasticsearch@724f769cf5a3:~/config$ pwd
+/usr/share/elasticsearch/config
+elasticsearch@724f769cf5a3:~/config$ exit
+
+C:\MyPC\MyDetails\MyLearnings>docker cp elasticsearch:/usr/share/elasticsearch/config/elasticsearch.yml .
+Successfully copied 2.56kB to C:\MyPC\MyDetails\MyLearnings\.
+
+C:\MyPC\MyDetails\MyLearnings>doceker cp elasticsearch.yml elasticsearch:/usr/share/elasticsearch/config/
+'doceker' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\MyPC\MyDetails\MyLearnings>docker cp elasticsearch.yml elasticsearch:/usr/share/elasticsearch/config/
+Successfully copied 2.56kB to elasticsearch:/usr/share/elasticsearch/config/
+
+C:\MyPC\MyDetails\MyLearnings>docker ps
+CONTAINER ID   IMAGE
+  COMMAND                  CREATED         STATUS         PORTS                                            NAMES
+724f769cf5a3   docker.elastic.co/elasticsearch/elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6   "/bin/tini -- /usr/l…"   6 minutes ago   Up 6 minutes   0.0.0.0:9200->9200/tcp, 0.0.0.0:9300->9300/tcp   elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker docker exec -it elasticsearch
+unknown shorthand flag: 'i' in -it
+See 'docker --help'.
+
+Usage:  docker [OPTIONS] COMMAND
+
+A self-sufficient runtime for containers
+
+Common Commands:
+  run         Create and run a new container from an image
+  exec        Execute a command in a running container
+  ps          List containers
+  build       Build an image from a Dockerfile
+  pull        Download an image from a registry
+  push        Upload an image to a registry
+  images      List images
+  login       Log in to a registry
+  logout      Log out from a registry
+  search      Search Docker Hub for images
+  version     Show the Docker version information
+  info        Display system-wide information
+
+Management Commands:
+  builder     Manage builds
+  buildx*     Docker Buildx (Docker Inc., v0.12.1-desktop.4)
+  compose*    Docker Compose (Docker Inc., v2.24.5-desktop.1)
+  container   Manage containers
+  context     Manage contexts
+  debug*      Get a shell into any image or container. (Docker Inc., 0.0.24)
+  dev*        Docker Dev Environments (Docker Inc., v0.1.0)
+  extension*  Manages Docker extensions (Docker Inc., v0.2.21)
+  feedback*   Provide feedback, right in your terminal! (Docker Inc., v1.0.4)
+  image       Manage images
+  init*       Creates Docker-related starter files for your project (Docker Inc., v1.0.0)
+  manifest    Manage Docker image manifests and manifest lists
+  network     Manage networks
+  plugin      Manage plugins
+  sbom*       View the packaged-based Software Bill Of Materials (SBOM) for an image (Anchore Inc., 0.6.0)
+  scout*      Docker Scout (Docker Inc., v1.4.1)
+  system      Manage Docker
+  trust       Manage trust on Docker images
+  volume      Manage volumes
+
+Swarm Commands:
+  swarm       Manage Swarm
+
+Commands:
+  attach      Attach local standard input, output, and error streams to a running container
+  commit      Create a new image from a container's changes
+  cp          Copy files/folders between a container and the local filesystem
+  create      Create a new container
+  diff        Inspect changes to files or directories on a container's filesystem
+  events      Get real time events from the server
+  export      Export a container's filesystem as a tar archive
+  history     Show the history of an image
+  import      Import the contents from a tarball to create a filesystem image
+  inspect     Return low-level information on Docker objects
+  kill        Kill one or more running containers
+  load        Load an image from a tar archive or STDIN
+  logs        Fetch the logs of a container
+  pause       Pause all processes within one or more containers
+  port        List port mappings or a specific mapping for the container
+  rename      Rename a container
+  restart     Restart one or more containers
+  rm          Remove one or more containers
+  rmi         Remove one or more images
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  start       Start one or more stopped containers
+  stats       Display a live stream of container(s) resource usage statistics
+  stop        Stop one or more running containers
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+  top         Display the running processes of a container
+  unpause     Unpause all processes within one or more containers
+  update      Update configuration of one or more containers
+  wait        Block until one or more containers stop, then print their exit codes
+
+Global Options:
+      --config string      Location of client config files (default
+                           "C:\\Users\\rpaditha\\.docker")
+  -c, --context string     Name of the context to use to connect to the
+                           daemon (overrides DOCKER_HOST env var and
+                           default context set with "docker context use")
+  -D, --debug              Enable debug mode
+  -H, --host list          Daemon socket to connect to
+  -l, --log-level string   Set the logging level ("debug", "info",
+                           "warn", "error", "fatal") (default "info")
+      --tls                Use TLS; implied by --tlsverify
+      --tlscacert string   Trust certs signed only by this CA (default
+                           "C:\\Users\\rpaditha\\.docker\\ca.pem")
+      --tlscert string     Path to TLS certificate file (default
+                           "C:\\Users\\rpaditha\\.docker\\cert.pem")
+      --tlskey string      Path to TLS key file (default
+                           "C:\\Users\\rpaditha\\.docker\\key.pem")
+      --tlsverify          Use TLS and verify the remote
+  -v, --version            Print version information and quit
+
+Run 'docker COMMAND --help' for more information on a command.
+
+For more help on how to use Docker, head to https://docs.docker.com/go/guides/
+
+
+C:\MyPC\MyDetails\MyLearnings>docker docker exec -it elasticsearch bash
+unknown shorthand flag: 'i' in -it
+See 'docker --help'.
+
+Usage:  docker [OPTIONS] COMMAND
+
+A self-sufficient runtime for containers
+
+Common Commands:
+  run         Create and run a new container from an image
+  exec        Execute a command in a running container
+  ps          List containers
+  build       Build an image from a Dockerfile
+  pull        Download an image from a registry
+  push        Upload an image to a registry
+  images      List images
+  login       Log in to a registry
+  logout      Log out from a registry
+  search      Search Docker Hub for images
+  version     Show the Docker version information
+  info        Display system-wide information
+
+Management Commands:
+  builder     Manage builds
+  buildx*     Docker Buildx (Docker Inc., v0.12.1-desktop.4)
+  compose*    Docker Compose (Docker Inc., v2.24.5-desktop.1)
+  container   Manage containers
+  context     Manage contexts
+  debug*      Get a shell into any image or container. (Docker Inc., 0.0.24)
+  dev*        Docker Dev Environments (Docker Inc., v0.1.0)
+  extension*  Manages Docker extensions (Docker Inc., v0.2.21)
+  feedback*   Provide feedback, right in your terminal! (Docker Inc., v1.0.4)
+  image       Manage images
+  init*       Creates Docker-related starter files for your project (Docker Inc., v1.0.0)
+  manifest    Manage Docker image manifests and manifest lists
+  network     Manage networks
+  plugin      Manage plugins
+  sbom*       View the packaged-based Software Bill Of Materials (SBOM) for an image (Anchore Inc., 0.6.0)
+  scout*      Docker Scout (Docker Inc., v1.4.1)
+  system      Manage Docker
+  trust       Manage trust on Docker images
+  volume      Manage volumes
+
+Swarm Commands:
+  swarm       Manage Swarm
+
+Commands:
+  attach      Attach local standard input, output, and error streams to a running container
+  commit      Create a new image from a container's changes
+  cp          Copy files/folders between a container and the local filesystem
+  create      Create a new container
+  diff        Inspect changes to files or directories on a container's filesystem
+  events      Get real time events from the server
+  export      Export a container's filesystem as a tar archive
+  history     Show the history of an image
+  import      Import the contents from a tarball to create a filesystem image
+  inspect     Return low-level information on Docker objects
+  kill        Kill one or more running containers
+  load        Load an image from a tar archive or STDIN
+  logs        Fetch the logs of a container
+  pause       Pause all processes within one or more containers
+  port        List port mappings or a specific mapping for the container
+  rename      Rename a container
+  restart     Restart one or more containers
+  rm          Remove one or more containers
+  rmi         Remove one or more images
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  start       Start one or more stopped containers
+  stats       Display a live stream of container(s) resource usage statistics
+  stop        Stop one or more running containers
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+  top         Display the running processes of a container
+  unpause     Unpause all processes within one or more containers
+  update      Update configuration of one or more containers
+  wait        Block until one or more containers stop, then print their exit codes
+
+Global Options:
+      --config string      Location of client config files (default
+                           "C:\\Users\\rpaditha\\.docker")
+  -c, --context string     Name of the context to use to connect to the
+                           daemon (overrides DOCKER_HOST env var and
+                           default context set with "docker context use")
+  -D, --debug              Enable debug mode
+  -H, --host list          Daemon socket to connect to
+  -l, --log-level string   Set the logging level ("debug", "info",
+                           "warn", "error", "fatal") (default "info")
+      --tls                Use TLS; implied by --tlsverify
+      --tlscacert string   Trust certs signed only by this CA (default
+                           "C:\\Users\\rpaditha\\.docker\\ca.pem")
+      --tlscert string     Path to TLS certificate file (default
+                           "C:\\Users\\rpaditha\\.docker\\cert.pem")
+      --tlskey string      Path to TLS key file (default
+                           "C:\\Users\\rpaditha\\.docker\\key.pem")
+      --tlsverify          Use TLS and verify the remote
+  -v, --version            Print version information and quit
+
+Run 'docker COMMAND --help' for more information on a command.
+
+For more help on how to use Docker, head to https://docs.docker.com/go/guides/
+
+
+C:\MyPC\MyDetails\MyLearnings>docker exec -it elasticsearch bash
+elasticsearch@724f769cf5a3:~$ cd config/
+elasticsearch@724f769cf5a3:~/config$ cat elasticsearch.yml
+cluster.name: "docker-cluster"
+network.host: 0.0.0.0
+
+#----------------------- BEGIN SECURITY AUTO CONFIGURATION -----------------------
+#
+# The following settings, TLS certificates, and keys have been automatically
+# generated to configure Elasticsearch security features on 02-07-2024 14:42:43
+#
+# --------------------------------------------------------------------------------
+
+# Enable security features
+xpack.security.enabled: false
+
+xpack.security.enrollment.enabled: false
+
+# Enable encryption for HTTP API client connections, such as Kibana, Logstash, and Agents
+xpack.security.http.ssl:
+  enabled: false
+  keystore.path: certs/http.p12
+
+# Enable encryption and mutual authentication between cluster nodes
+xpack.security.transport.ssl:
+  enabled: false
+  verification_mode: certificate
+  keystore.path: certs/transport.p12
+  truststore.path: certs/transport.p12
+#----------------------- END SECURITY AUTO CONFIGURATION -------------------------
+elasticsearch@724f769cf5a3:~/config$
+elasticsearch@724f769cf5a3:~/config$
+elasticsearch@724f769cf5a3:~/config$
+elasticsearch@724f769cf5a3:~/config$ exit
+
+C:\MyPC\MyDetails\MyLearnings>docker restart elasticsearch
+elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker ps
+CONTAINER ID   IMAGE
+  COMMAND                  CREATED         STATUS         PORTS                                            NAMES
+724f769cf5a3   docker.elastic.co/elasticsearch/elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6   "/bin/tini -- /usr/l…"   8 minutes ago   Up 4 seconds   0.0.0.0:9200->9200/tcp, 0.0.0.0:9300->9300/tcp   elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker ps
+CONTAINER ID   IMAGE
+  COMMAND                  CREATED          STATUS         PORTS                                            NAMES
+724f769cf5a3   docker.elastic.co/elasticsearch/elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6   "/bin/tini -- /usr/l…"   10 minutes ago   Up 2 minutes   0.0.0.0:9200->9200/tcp, 0.0.0.0:9300->9300/tcp   elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker images
+REPOSITORY                                      TAG                                                                       IMAGE ID       CREATED         SIZE
+openzipkin/zipkin                               latest                                                                    3870359feff3   5 weeks ago     181MB
+docker.elastic.co/kibana/kibana                 sha256-eb1acf7eddbbe96c556ffaed0bb0ec7a238f46c6f98e8325bc475d29584527df   fc59804f43ae   2 months ago    1.07GB
+docker.elastic.co/logstash/logstash             sha256-ed105c3b6c0247cd0902d9376870a4aa033b75c42b8bd2e54052fafb8e912e76   bd92175b1cf6   2 months ago    856MB
+docker.elastic.co/elasticsearch/elasticsearch   sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6   ae392eae3103   3 months ago    1.23GB
+image_atlas_cassandra                           latest                                                                    ce01c1a0bf4c   4 months ago    377MB
+cassandra                                       latest                                                                    757f2ed10ec0   4 months ago    354MB
+redis                                           latest                                                                    d1397258b209   5 months ago    138MB
+hello-world                                     latest                                                                    d2c94e258dcb   14 months ago   13.3kB
+redis                                           3.0.3                                                                     a70b69767606   8 years ago     109MB
+image_atlas_redis                               latest                                                                    74e639e52682   8 years ago     109MB
+redis                                           3.0.0                                                                     6b81c9436dd1   9 years ago     111MB
+
+C:\MyPC\MyDetails\MyLearnings>docker run -d --name kibana --net somenetwork -p 5601:5601 docker.elastic.co/kibana/kibana:sha256-eb1acf7eddbbe96c556ffaed0bb0ec7a238f46c6f98e8325bc475d29584527df
+6cc90b0e66390a4290ce9926245011a04eeea355f32b09562b4110ad9b4b1ab5
+
+C:\MyPC\MyDetails\MyLearnings>docker ps
+CONTAINER ID   IMAGE
+  COMMAND                  CREATED          STATUS         PORTS                                            NAMES
+6cc90b0e6639   docker.elastic.co/kibana/kibana:sha256-eb1acf7eddbbe96c556ffaed0bb0ec7a238f46c6f98e8325bc475d29584527df
+  "/bin/tini -- /usr/l…"   8 seconds ago    Up 7 seconds   0.0.0.0:5601->5601/tcp                           kibana
+724f769cf5a3   docker.elastic.co/elasticsearch/elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6   "/bin/tini -- /usr/l…"   11 minutes ago   Up 3 minutes   0.0.0.0:9200->9200/tcp, 0.0.0.0:9300->9300/tcp   elasticsearch
+
+C:\MyPC\MyDetails\MyLearnings>docker run -d --name logstash --net somenetwork -p 9600:9600 docker.elastic.co/logstash/logstash:sha256-ed105c3b6c0247cd0902d9376870a4aa033b75c42b8bd2e54052fafb8e912e76
+e5916b724c996963db66137ae1cec943e0a90fdc83734c474058ab1fad71255d
+
+C:\MyPC\MyDetails\MyLearnings>docker exec -it logstash bash
+logstash@e5916b724c99:~$ ls
+bin     CONTRIBUTORS  Gemfile       jdk          lib            logstash-core-plugin-api  pipeline  vendor
+config  data          Gemfile.lock  JDK_VERSION  logstash-core  modules                   tools     x-pack
+logstash@e5916b724c99:~$ cd bin/
+logstash@e5916b724c99:~/bin$ ls
+benchmark.bat  dependencies-report  logstash           logstash-keystore.bat  logstash-plugin.bat  pqrepair      setup.bat
+benchmark.sh   ingest-convert.bat   logstash.bat       logstash.lib.sh        pqcheck              pqrepair.bat  system-install
+cpdump         ingest-convert.sh    logstash-keystore  logstash-plugin        pqcheck.bat          ruby
+logstash@e5916b724c99:~/bin$ ls -lt
+total 84
+-rw-rw-r-- 1 logstash root  226 Apr 25 20:56 benchmark.bat
+-rwxrwxr-x 1 logstash root  152 Apr 25 20:56 benchmark.sh
+-rwxrwxr-x 1 logstash root  377 Apr 25 20:56 cpdump
+-rwxrwxr-x 1 logstash root 1025 Apr 25 20:56 dependencies-report
+-rw-rw-r-- 1 logstash root  230 Apr 25 20:56 ingest-convert.bat
+-rwxrwxr-x 1 logstash root  155 Apr 25 20:56 ingest-convert.sh
+-rwxrwxr-x 1 logstash root 2149 Apr 25 20:56 logstash
+-rw-rw-r-- 1 logstash root 1202 Apr 25 20:56 logstash.bat
+-rwxrwxr-x 1 logstash root  357 Apr 25 20:56 logstash-keystore
+-rw-rw-r-- 1 logstash root  257 Apr 25 20:56 logstash-keystore.bat
+-rwxrwxr-x 1 logstash root 6300 Apr 25 20:56 logstash.lib.sh
+-rwxrwxr-x 1 logstash root  358 Apr 25 20:56 logstash-plugin
+-rw-rw-r-- 1 logstash root  260 Apr 25 20:56 logstash-plugin.bat
+-rwxrwxr-x 1 logstash root 1124 Apr 25 20:56 pqcheck
+-rw-rw-r-- 1 logstash root  480 Apr 25 20:56 pqcheck.bat
+-rwxrwxr-x 1 logstash root 1125 Apr 25 20:56 pqrepair
+-rw-rw-r-- 1 logstash root  481 Apr 25 20:56 pqrepair.bat
+-rwxrwxr-x 1 logstash root  623 Apr 25 20:56 ruby
+-rw-rw-r-- 1 logstash root 3368 Apr 25 20:56 setup.bat
+-rwxrwxr-x 1 logstash root 3555 Apr 25 20:56 system-install
+logstash@e5916b724c99:~/bin$ cd ..
+logstash@e5916b724c99:~$ ls
+bin     CONTRIBUTORS  Gemfile       jdk          lib            logstash-core-plugin-api  pipeline  vendor
+config  data          Gemfile.lock  JDK_VERSION  logstash-core  modules                   tools     x-pack
+logstash@e5916b724c99:~$ cd config/
+logstash@e5916b724c99:~/config$ ls -lt
+total 32
+-rw-rw-r-- 1 logstash root 2920 Apr 25 20:56 jvm.options
+-rw-rw-r-- 1 logstash root  342 Apr 25 20:56 logstash-sample.conf
+-rw-rw-r-- 1 logstash root 1696 Apr 25 20:56 startup.options
+-rw-r--r-- 1 logstash root 7437 Apr 25 20:55 log4j2.file.properties
+-rw-r--r-- 1 logstash root  605 Apr 25 20:55 log4j2.properties
+-rw-r--r-- 1 logstash root   91 Apr 25 20:55 logstash.yml
+-rw-r--r-- 1 logstash root  286 Apr 25 20:55 pipelines.yml
+logstash@e5916b724c99:~/config$ pwd
+/usr/share/logstash/config
+logstash@e5916b724c99:~/config$ exit
+
+C:\MyPC\MyDetails\MyLearnings>docker cp logstash:/usr/share/logstash/config/logstash-sample.conf .
+Successfully copied 2.05kB to C:\MyPC\MyDetails\MyLearnings\.
+
+C:\MyPC\MyDetails\MyLearnings>docker cp logstash-sample.conf
+
+C:\MyPC\MyDetails\MyLearnings>
+
+C:\MyPC\MyDetails\MyLearnings>
+
+C:\MyPC\MyDetails\MyLearnings>docker cp logstash-sample.conf logstash:/usr/share/logstash/config/
+Successfully copied 2.05kB to logstash:/usr/share/logstash/config/
+
+C:\MyPC\MyDetails\MyLearnings>docker exec -it logstash bash
+logstash@e5916b724c99:~$ cd config/
+logstash@e5916b724c99:~/config$ ls
+jvm.options  log4j2.file.properties  log4j2.properties  logstash-sample.conf  logstash.yml  pipelines.yml  startup.options
+logstash@e5916b724c99:~/config$ cat logstash-sample.conf
+# Sample Logstash configuration for creating a simple
+# Beats -> Logstash -> Elasticsearch pipeline.
+
+input {
+  file {
+    path => "C:/MyPC/MyDetails/MyLearnings/Microservice practice/service-registry/log/employee.txt"
+        start_position => "beginning"
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "%{[@metadata][beat]}-%{[@metadata][version]}-%{+YYYY.MM.dd}"
+    #user => "elastic"
+    #password => "changeme"
+  }
+}
+logstash@e5916b724c99:~/config$ exit
+
+C:\MyPC\MyDetails\MyLearnings>docker ps
+CONTAINER ID   IMAGE
+  COMMAND                  CREATED             STATUS                    PORTS                                            NAMES
+e5916b724c99   docker.elastic.co/logstash/logstash:sha256-ed105c3b6c0247cd0902d9376870a4aa033b75c42b8bd2e54052fafb8e912e76
+  "/usr/local/bin/dock…"   8 minutes ago       Up 8 minutes              5044/tcp, 0.0.0.0:9600->9600/tcp                 logstash
+6cc90b0e6639   docker.elastic.co/kibana/kibana:sha256-eb1acf7eddbbe96c556ffaed0bb0ec7a238f46c6f98e8325bc475d29584527df
+  "/bin/tini -- /usr/l…"   53 minutes ago      Up 53 minutes             0.0.0.0:5601->5601/tcp                           kibana
+724f769cf5a3   docker.elastic.co/elasticsearch/elasticsearch:sha256-fcf6b29cb00f1db56921e6cb47b506e6a207fcaeae777765dfa733dc007513a6   "/bin/tini -- /usr/l…"   About an hour ago   Up 56 minutes             0.0.0.0:9200->9200/tcp, 0.0.0.0:9300->9300/tcp   elasticsearch
+c327c129e96e   openzipkin/zipkin
+  "start-zipkin"           30 hours ago        Up 35 minutes (healthy)   9410/tcp, 0.0.0.0:9411->9411/tcp                 quizzical_gauss
+
+C:\MyPC\MyDetails\MyLearnings>docker restart logstash
+logstash
+
+C:\MyPC\MyDetails\MyLearnings>docker exec -it logstash bash
+logstash@e5916b724c99:~$ ls
+bin     CONTRIBUTORS  Gemfile       jdk          lib            logstash-core-plugin-api  pipeline  vendor
+config  data          Gemfile.lock  JDK_VERSION  logstash-core  modules                   tools     x-pack
+logstash@e5916b724c99:~$ cd config/
+logstash@e5916b724c99:~/config$ ls
+jvm.options  log4j2.file.properties  log4j2.properties  logstash-sample.conf  logstash.yml  pipelines.yml  startup.options
+logstash@e5916b724c99:~/config$ cd ..
+logstash@e5916b724c99:~$ ls
+bin     CONTRIBUTORS  Gemfile       jdk          lib            logstash-core-plugin-api  pipeline  vendor
+config  data          Gemfile.lock  JDK_VERSION  logstash-core  modules                   tools     x-pack
+logstash@e5916b724c99:~$ cd bin/
+logstash@e5916b724c99:~/bin$ ls
+benchmark.bat  dependencies-report  logstash           logstash-keystore.bat  logstash-plugin.bat  pqrepair      setup.bat
+benchmark.sh   ingest-convert.bat   logstash.bat       logstash.lib.sh        pqcheck              pqrepair.bat  system-install
+cpdump         ingest-convert.sh    logstash-keystore  logstash-plugin        pqcheck.bat          ruby
+logstash@e5916b724c99:~/bin$ ls -lt
+total 84
+-rw-rw-r-- 1 logstash root  226 Apr 25 20:56 benchmark.bat
+-rwxrwxr-x 1 logstash root  152 Apr 25 20:56 benchmark.sh
+-rwxrwxr-x 1 logstash root  377 Apr 25 20:56 cpdump
+-rwxrwxr-x 1 logstash root 1025 Apr 25 20:56 dependencies-report
+-rw-rw-r-- 1 logstash root  230 Apr 25 20:56 ingest-convert.bat
+-rwxrwxr-x 1 logstash root  155 Apr 25 20:56 ingest-convert.sh
+-rwxrwxr-x 1 logstash root 2149 Apr 25 20:56 logstash
+-rw-rw-r-- 1 logstash root 1202 Apr 25 20:56 logstash.bat
+-rwxrwxr-x 1 logstash root  357 Apr 25 20:56 logstash-keystore
+-rw-rw-r-- 1 logstash root  257 Apr 25 20:56 logstash-keystore.bat
+-rwxrwxr-x 1 logstash root 6300 Apr 25 20:56 logstash.lib.sh
+-rwxrwxr-x 1 logstash root  358 Apr 25 20:56 logstash-plugin
+-rw-rw-r-- 1 logstash root  260 Apr 25 20:56 logstash-plugin.bat
+-rwxrwxr-x 1 logstash root 1124 Apr 25 20:56 pqcheck
+-rw-rw-r-- 1 logstash root  480 Apr 25 20:56 pqcheck.bat
+-rwxrwxr-x 1 logstash root 1125 Apr 25 20:56 pqrepair
+-rw-rw-r-- 1 logstash root  481 Apr 25 20:56 pqrepair.bat
+-rwxrwxr-x 1 logstash root  623 Apr 25 20:56 ruby
+-rw-rw-r-- 1 logstash root 3368 Apr 25 20:56 setup.bat
+-rwxrwxr-x 1 logstash root 3555 Apr 25 20:56 system-install
+logstash@e5916b724c99:~/bin$ pwd
+/usr/share/logstash/bin
+logstash@e5916b724c99:~/bin$ cd ^C
+logstash@e5916b724c99:~/bin$ exit
+
+C:\MyPC\MyDetails\MyLearnings>docker cp logstash:/usr/share/logstash/bin/logstash .
+Successfully copied 4.1kB to C:\MyPC\MyDetails\MyLearnings\.
+
+------------------------------------------------------------------
+
+Elasticsearch is the powerful database which stores the all logs from our employee service generated log file.
+
+logstash is the light weight open source data processing engine which collect the data from various sources and store it in DB
+
+Kibana is visualization or observability tool is to fetch data from db and show us on UI, better searching queries it has, to check the app logs to check the behaviour of application
+
+
+
+

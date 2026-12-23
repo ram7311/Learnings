@@ -1,0 +1,12 @@
+server:
+  port: 8001
+#the below defaultzone is not required by defualt it's connecting to eureka server
+eureka:
+  client:
+    serviceUrl:
+      DefaultZone: http://localhost:8761/eureka
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0

@@ -1,0 +1,3 @@
+Structural design patterns are used to build bigger functionality by
+combining smaller objects/classes larger, flexible, and maintainable structures
+without changing existing code.

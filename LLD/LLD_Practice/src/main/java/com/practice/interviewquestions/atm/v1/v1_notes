@@ -1,0 +1,15 @@
+🏧 ATM LLD – VERSION 1 (BEGINNER)
+🎯 Scope (what this version supports)
+
+Single ATM
+Single bank
+Withdraw cash
+PIN validation
+Balance check
+Cash availability check
+
+Classes & Responsibilities
+ATM --> withdraw functionality
+Account --> maintain balance, update when withdrawn
+CashDispenser --> maintain how much cash available, update the cash when withdrawn
+Card --> validate the pin, has account object to check balance & update when withdrawn

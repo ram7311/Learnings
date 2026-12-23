@@ -1,0 +1,16 @@
+Too many dependencies
+Change in one object → changes everywhere
+Hard to understand & test
+This is tight coupling hell.
+
+Objects do NOT talk to each other
+All communication goes through Mediator
+Mediator coordinates interactions
+This is exactly what Mediator pattern means.
+
+Note: due to this mediator pattern each object no need to maintain all dependent objects
+mediator maintain all of them.
+
+Mediator rule:
+Pass ONE request/context object,
+not many method arguments.

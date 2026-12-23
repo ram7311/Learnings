@@ -1,0 +1,20 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "Logs: PutLogEvents",
+        "logs: DescribeLogStreams"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:*"
+      ]
+        ##login to ec2 machine and install awslog sudo yum install -y awslogs
+        ##edit aws logs file
+                    sudo nano /etc/aws logs/aws cli.conf
+        ##edit the path for application logs
+                    sudo nano /etc/aws logs/awslogs.conf

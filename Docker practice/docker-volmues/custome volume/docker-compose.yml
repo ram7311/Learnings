@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:latest
+    container_name: my-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: mariadb
+      MARIADB_DATABASE: company
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./mariadb-backup:/var/lib/mysql  # 👈 host path : container path
+
+  adminer:
+    image: adminer
+    container_name: adminer-ui
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db

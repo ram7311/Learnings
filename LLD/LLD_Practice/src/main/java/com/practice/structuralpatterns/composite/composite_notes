@@ -1,0 +1,77 @@
+Problem Statement: Managing Hierarchies of Devices 🏠
+Imagine you’re designing a smart home system. Your goal is to control various devices such as rooms and individual appliances within a smart home.
+
+For example:
+• A Room contains multiple devices like air conditioners, lights, and coffee machines.
+• A Floor may contain multiple rooms.
+• The House may consist of multiple floors.
+
+public class SmartHomeController {
+  public static void main(String[] args) {
+    // Manually managing devices and groups
+    AirConditioner airConditioner = new AirConditioner();
+    SmartLight smartLight = new SmartLight();
+    System.out.println("Turning ON devices in Room 1...");
+    airConditioner.turnOn();
+    smartLight.turnOn();
+    System.out.println("Turning OFF devices in Room 1...");
+    airConditioner.turnOff();
+    smartLight.turnOff();
+    // Manually managing multiple rooms
+    System.out.println("Turning ON devices in Floor 1...");
+    airConditioner.turnOn();
+    smartLight.turnOn();
+    airConditioner.turnOn(); // Room 2
+    smartLight.turnOn(); // Room 2
+    System.out.println("Turning OFF devices in Floor 2...");
+    airConditioner.turnOff();
+    smartLight.turnOff();
+    airConditioner.turnOff(); // Room 3
+    smartLight.turnOff(); // Room 3
+    System.out.println("Turning ON all devices in the house...");
+    airConditioner.turnOn();
+    smartLight.turnOn();
+    // Add more logic as you scale...
+  }
+}
+
+Let’s say the logic for managing devices becomes more complex:
+• User Input:
+The user decides which level to control (e.g., room, floor, or house).
+
+• Nested Hierarchies:
+Each room contains multiple devices, and each floor contains multiple rooms.
+
+• Dynamic Changes:
+Rooms, floors, or devices may be added or removed dynamically.
+
+If we manage the hierarchy manually, the code quickly becomes tightly coupled and error-prone, as shown below:
+
+Why Is This Code Problematic? 🤔
+Hardcoding Logic:
+Each level (device, room, floor, house) is managed manually, duplicating logic and making the code difficult to maintain.
+
+2. Fragility:
+Adding new components (e.g., a Garage or Garden) or modifying existing ones requires changing the code in multiple places.
+
+
+3. Tight Coupling:
+The controller is tightly coupled to specific devices, making the code less reusable and harder to extend.
+
+4. Scaling Issues:
+Managing a real-world hierarchy with hundreds of devices or dozens of rooms would make the code unmanageable.
+
+
+The Savior: Composite Design Pattern
+The Composite Design Pattern is specifically designed to handle hierarchies. It allows you to treat individual objects and groups of objects (composites) uniformly.
+In our smart home system, the pattern enables you to control individual devices, rooms, floors, and even the entire house seamlessly through a single interface.
+
+Real-Life Use Cases and Examples of the Composite Pattern 🌍
+File Systems:
+Files and directories in an operating system follow the composite pattern, where directories contain files or other directories.
+
+2. Graphics Rendering:
+GUI frameworks use the composite pattern for rendering graphical components, where containers (e.g., panels) hold other components (e.g., buttons, labels).
+
+3. Organization Hierarchies:
+Companies use the composite pattern to model organizational structures, where departments contain employees or other sub-departments.

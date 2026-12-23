@@ -1,0 +1,42 @@
+Problem Statement: Controlling Access 🔒
+Imagine you’re building a video streaming application. Your goal is to allow users to watch videos on demand.
+However, not all users have access to every video, and you need to restrict content based on user permissions(e.g., free vs premium users).
+
+// VideoService.java
+public class VideoService {
+    public void playVideo(String userType, String videoName) {
+        if (userType.equals("premium")) {
+            System.out.println("Streaming premium video: " + videoName);
+        } else if (userType.equals("free")) {
+            System.out.println("Streaming free video: " + videoName);
+        } else {
+            System.out.println("Access denied: Invalid user type.");
+        }
+    }
+}
+
+
+The Problems with This Approach:
+1. No Centralized Access Control: The VideoService class is responsible for both providing video content and checking permissions.
+2. Code Duplication: Each request requires repetitive permission checks within the VideoService class.
+3. Scalability Issues: Adding more user types or complex access rules requires significant changes to the VideoService class, making it hard to maintain.
+
+The Savior: Proxy Design Pattern 🙏
+The Proxy Design Pattern is the ideal solution for this problem. It provides a surrogate or placeholder for another object,
+controlling access to it. In our example, the proxy acts as a gatekeeper between users and the VideoService class.
+
+Real-life Use Cases of the Proxy Pattern 🌎
+1. Security Proxies:
+Control access to sensitive resources, ensuring only authorized users can access them.
+
+2. Caching Proxies:
+Cache frequently requested data, improving performance and reducing load on the server.
+
+3. Virtual Proxies:
+Delay the creation of expensive objects until they are actually needed.
+
+Firewall Proxies:
+Filter and control network traffic based on predefined rules.
+
+The Proxy Design Pattern is a powerful tool for controlling access to objects while adding additional functionality like caching and request limiting. In our video streaming application example, the proxy acts as a gatekeeper, ensuring secure, efficient, and scalable access to video content.
+By decoupling access control from the core service logic, the Proxy Pattern simplifies maintenance, enhances security, and improves performance. Whether you’re building a video streaming service, a security system, or a caching mechanism, the Proxy Pattern is an essential design pattern for clean and robust architecture.

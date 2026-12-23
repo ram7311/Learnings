@@ -1,0 +1,71 @@
+the partitions count created by devops/platform team based on requirement. kafka can't create automatically
+
+what exactly happens end-to-end when a producer keeps sending messages like:
+hi, hello, good, boy, how, are, you
+
+consumer-1 → P0, P1, P2
+
+Topic: my_topic
+Partitions: P0, P1, P2
+Producer: producer-1
+Consumer group: group-A
+Consumers: consumer-1 (only one instance)
+
+2️⃣ Producer Sends Messages (NO KEY CASE – Most Common)
+
+kafkaTemplate.send("my_topic", "hi");
+kafkaTemplate.send("my_topic", "hello");
+kafkaTemplate.send("my_topic", "good");
+kafkaTemplate.send("my_topic", "boy");
+kafkaTemplate.send("my_topic", "how");
+kafkaTemplate.send("my_topic", "are");
+kafkaTemplate.send("my_topic", "you");
+❗ No key is provided
+
+3️⃣ How Kafka Decides the Partition (IMPORTANT)
+If NO key → Kafka uses round-robin (or sticky) partitioning
+So messages are distributed like this:
+
+Message	Partition
+hi	        P0
+hello	    P1
+good	    P2
+boy 	    P0
+how	        P1
+are    	    P2
+you	        P0
+
+This happens inside the producer, before Kafka broker stores it.
+
+4️⃣ How Messages Are Stored in Kafka
+P0: hi → boy → you
+P1: hello → how
+P2: good → are
+
+6️⃣ How consumer-1 Processes Messages
+
+Internally, consumer-1:
+Polls each assigned partition
+Processes messages partition by partition
+
+
+⚠️ Kafka does NOT guarantee inter-partition ordering
+This order can slightly vary, but within each partition order is fixed.
+
+9️⃣ What If Ordering Is REQUIRED?
+---------------------------------
+
+Then producer must send a key.
+kafkaTemplate.send("my_topic", "chat", "hi");
+kafkaTemplate.send("my_topic", "chat", "hello");
+kafkaTemplate.send("my_topic", "chat", "good");
+✔ Strict ordering preserved
+
+🔑 THE GOLDEN RULE (REMEMBER THIS)
+In the SAME consumer group, each message is processed by ONLY ONE consumer.
+Across DIFFERENT consumer groups, each message is processed by ALL groups.
+
+C1 → P0
+C2 → P1
+C3 → P2
+

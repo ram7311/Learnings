@@ -1,0 +1,111 @@
+React
+easy to learn for java developers
+speed
+Best interested 
+
+
+HTML
+====
+
+h1 to h6
+p
+br
+strong
+b
+Emphasis em
+i
+ul
+li
+ol
+div
+comments
+images
+tables
+forms
+ input types
+  Text
+  password
+  checkbox
+  radio
+  textarea
+select - option
+===============================================================
+To learn React, it’s helpful to have a good grasp of the following prerequisites:
+
+HTML & CSS: Understand the basics of HTML structure and CSS styling, as React heavily uses these to structure and style components.
+
+JavaScript Fundamentals: You should be comfortable with:
+
+Variables, data types, and operators
+Functions and arrow functions
+Arrays and objects
+ES6+ features like let, const, destructuring, spread/rest operators, template literals, and modules
+JavaScript DOM Manipulation: Basic knowledge of how to select and manipulate HTML elements can be useful, though React abstracts much of this away.
+
+JavaScript Promises & Async/Await: React applications often fetch data from APIs, so understanding asynchronous JavaScript (promises, async/await) is beneficial.
+================================================================
+
+namaste javascript youtube
+Variables, data types, and operators
+Functions and arrow functions, higher order functions
+arrays destructuring
+objects destructuring 
+rest operator
+spread operator
+if else
+ternary operator
+using && and ||
+Operational chaining
+
+array methods map() filter() reduce() sort()
+
+Event Listeners
+onClick
+onBlur
+onChange
+onFocus
+setTimeout() & setInterval()
+
+event bubling youtube
+
+Asynchronous Events
+Callbacks
+Callback Hell
+Promises
+Promise APIs
+async/await
+
+try catch
+
+
+
+
+
+
+
+
+
+
+=-=-=-==-
+
+Hey can you be my mentor to learn javascript i am good java developer for your info
+Asynchronous Events
+Callbacks
+Callback Hell
+Promises
+Promise APIs
+async/await
+try catch
+please let me know how can i practice i am having vs code with live server installed suggest me steps to practice, hoow to observe the result
+
+
+NOTE: required content is aready there in youtube you have to make it simple with your ideology (small small examples)
+
+frontedn hosting versile backend render for free
+
+
+MathUtil.js
+DOM Navigation
+EventListener
+classList
+Fetch

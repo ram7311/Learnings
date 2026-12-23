@@ -1,0 +1,2 @@
+[36m2025-07-04 15:10:13.243[0;39m [SpringApplicationShutdownHook] [34mINFO [0;39m [32mo.s.b.w.e.t.GracefulShutdown[0;39m - Commencing graceful shutdown. Waiting for active requests to complete
+[36m2025-07-04 15:10:14.924[0;39m [tomcat-shutdown] [34mINFO [0;39m [32mo.s.b.w.e.t.GracefulShutdown[0;39m - Graceful shutdown complete

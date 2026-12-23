@@ -1,0 +1,19 @@
+spring.application.name=springboot-demo
+server.port=9009
+#spring.datasource.url=
+#spring.datasource.username=
+#spring.datasource.password=
+app.name=cartoon
+
+management.endpoints.web.exposure.include=*
+
+management.info.env.enabled=true
+
+info.app.name=springboot-demo
+info.app.version=1.0.0
+info.developer=Ram
+
+management.endpoint.health.show-details=always
+# we can change the log level here like debug,trace
+logging.level.root=info
+

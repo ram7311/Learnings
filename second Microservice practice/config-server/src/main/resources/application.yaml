@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: Config-Server
+  profiles:
+    active: native #by default its git, but we are making it native means it will pick the properties from this service
+server:
+  port: 8088
+
+  # In real projects, configuration files are stored in a Git repository.
+  # Spring Cloud Config Server reads these files from Git, and each microservice fetches its own configuration from
+  # the Config Server during startup based on its application name and active profile
+
+#  A separate Git repo only for configs:
+#
+#  config-repo/
+#  ├── application.yml
+#  ├── employee-service.yml
+#  ├── employee-service-dev.yml
+#  ├── department-service.yml
+#  ├── department-service-prod.yml
+
+  2️⃣ Config Server Setup
+  application.yml (Config Server)
+  spring:
+    application:
+      name: config-server
+    cloud:
+      config:
+        server:
+          git:
+            uri: https://github.com/company/config-repo
+            default-label: main
+  server:
+    port: 8088
+
+  ✔ Config Server pulls configs from Git
+  ✔ Runs once
+  
+  3️⃣ Employee Service (Client)
+  application.yml
+
+  spring-:
+    application:
+      name: employee-service
+    config:
+      import: "optional:configserver:http://localhost:8088"
+
+
+5️⃣ How Services Fetch Config (Startup Flow)
+  Microservice starts
+  ↓
+  Calls Config Server
+  ↓
+  Config Server pulls config (Git / native)
+  ↓
+  Config returned as JSON
+  ↓
+  Microservice loads properties
+  ↓
+  Application starts fully
+
+  --------------------------------
+
+  Git repo (employee-service.yml)
+  ↓
+  Config Server (merge happens here)
+  ↓
+  Employee Service (loads into memory)
+  ✔ Config is loaded into Spring Environment (memory)
+  ❌ No file changes in employee service.
+
+ Note: git repo file and config server both will be in sync when ever app starts config server
+        pull corresponding service yaml file from git merge into its resources/config/employee-service.yaml file
+        employee service calls the config server so config server returns config as json load them into spring environment 
+        directly so employee-service yaml file will not be merged only config loaded into spring.

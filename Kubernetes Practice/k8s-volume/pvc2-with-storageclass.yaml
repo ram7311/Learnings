@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mariadb-pvc2
+spec:
+  accessModes:
+    - ReadWriteMany # means any pod from any node can read and write into this volume
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: db-storage

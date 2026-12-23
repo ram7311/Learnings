@@ -1,0 +1,38 @@
+how your Java microservice connects to Redis when Redis is running as a Docker container. This is exactly how it’s done in projects.
+
+Java microservice → Docker container
+Redis → Docker container
+Both connected via Docker network
+
+docker network create microservice-net
+
+docker run -d \
+  --name redis \
+  --network microservice-net \
+  redis
+
+docker run -d \
+  --name product-service \
+  --network microservice-net \
+  -p 8080:8080 \
+  product-service-image
+
+No localhost ❌
+No IP ❌
+Only container name ✅
+
+spring:
+  redis:
+    host: redis     # container name
+    port: 6379
+
+By default, Redis:
+❌ Has NO username
+❌ Has NO password
+Listens openly on port 6379
+
+Redis security is usually handled by:
+Private Docker network
+VPC / Subnet isolation
+No public exposure
+📌 Redis relies more on network security than credentials.

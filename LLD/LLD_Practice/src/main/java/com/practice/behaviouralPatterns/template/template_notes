@@ -1,0 +1,46 @@
+
+✅ TEMPLATE METHOD
+Example: Online File Processing System
+
+Imagine a system that processes different file types:
+CSV file
+XML file
+JSON file
+
+1️⃣ THE PAIN (WITHOUT TEMPLATE METHOD)
+
+Each file processing flow is almost the same:
+open file
+validate file
+read data
+process data
+close file
+But each file type has different parsing logic.
+
+public class CSVFileProcessor {
+
+    public void process() {
+        openFile();
+        validateCSV();
+        parseCSV();
+        closeFile();
+    }
+}
+public class XMLFileProcessor {
+
+    public void process() {
+        openFile();
+        validateXML();
+        parseXML();
+        closeFile();
+    }
+}
+🔴 What’s the pain here?
+Duplicate flow (open → validate → parse → close)
+Hard to enforce standards
+
+“Let developers just follow the same steps”
+❌ Not enforceable
+❌ Error-prone
+❌ Interviewers won’t accept this
+You need structure, not discipline.

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <!--<bean id="tires-Object" class = "org.gtit.Tires"></bean>-->
+    <bean id="tires-Object" class = "org.gtit.Tires"/>
+
+    <bean id="car-Object" class = "org.gtit.Car">
+        <constructor-arg ref="tires-Object"/>
+    </bean>
+
+    <bean id="bike-Object" class="org.gtit.Bike">
+        <property name="tiresObj" ref="tires-Object"/>
+    </bean>
+
+</beans>

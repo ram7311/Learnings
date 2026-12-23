@@ -1,0 +1,20 @@
+[36m2025-05-08 19:49:08.561[0;39m [main] [34mINFO [0;39m [32mc.b.s.SpringbootDemo2Application[0;39m - Starting SpringbootDemo2Application using Java 17.0.10 with PID 16848 (C:\MyPC\MyDetails\Thoughts\GTIT Repos\VIT\springboot_demo_2\target\classes started by rpaditha in C:\MyPC\MyDetails\Thoughts\GTIT Repos\VIT\springboot_demo_2)
+[36m2025-05-08 19:49:08.567[0;39m [main] [34mINFO [0;39m [32mc.b.s.SpringbootDemo2Application[0;39m - No active profile set, falling back to 1 default profile: "default"
+[36m2025-05-08 19:49:09.484[0;39m [main] [34mINFO [0;39m [32mo.s.b.w.e.t.TomcatWebServer[0;39m - Tomcat initialized with port 8080 (http)
+[36m2025-05-08 19:49:09.504[0;39m [main] [34mINFO [0;39m [32mo.a.c.h.Http11NioProtocol[0;39m - Initializing ProtocolHandler ["http-nio-8080"]
+[36m2025-05-08 19:49:09.505[0;39m [main] [34mINFO [0;39m [32mo.a.c.c.StandardService[0;39m - Starting service [Tomcat]
+[36m2025-05-08 19:49:09.505[0;39m [main] [34mINFO [0;39m [32mo.a.c.c.StandardEngine[0;39m - Starting Servlet engine: [Apache Tomcat/10.1.40]
+[36m2025-05-08 19:49:09.544[0;39m [main] [34mINFO [0;39m [32mo.a.c.c.C.[.[.[/][0;39m - Initializing Spring embedded WebApplicationContext
+[36m2025-05-08 19:49:09.544[0;39m [main] [34mINFO [0;39m [32mo.s.b.w.s.c.ServletWebServerApplicationContext[0;39m - Root WebApplicationContext: initialization completed in 934 ms
+[36m2025-05-08 19:49:09.711[0;39m [main] [34mINFO [0;39m [32mc.b.s.log.Test[0;39m - I am INFO log LEVEL
+[36m2025-05-08 19:49:09.712[0;39m [main] [31mWARN [0;39m [32mc.b.s.log.Test[0;39m - I am WARN log LEVEL
+[36m2025-05-08 19:49:09.712[0;39m [main] [1;31mERROR[0;39m [32mc.b.s.log.Test[0;39m - I am ERROR log LEVEL
+[36m2025-05-08 19:49:10.297[0;39m [main] [34mINFO [0;39m [32mo.s.b.a.e.w.EndpointLinksResolver[0;39m - Exposing 16 endpoints beneath base path '/actuator'
+[36m2025-05-08 19:49:10.350[0;39m [main] [34mINFO [0;39m [32mo.a.c.h.Http11NioProtocol[0;39m - Starting ProtocolHandler ["http-nio-8080"]
+[36m2025-05-08 19:49:10.371[0;39m [main] [34mINFO [0;39m [32mo.s.b.w.e.t.TomcatWebServer[0;39m - Tomcat started on port 8080 (http) with context path '/'
+[36m2025-05-08 19:49:10.383[0;39m [main] [34mINFO [0;39m [32mc.b.s.SpringbootDemo2Application[0;39m - Started SpringbootDemo2Application in 2.313 seconds (process running for 2.788)
+[36m2025-05-08 19:49:10.843[0;39m [RMI TCP Connection(2)-192.168.1.45] [34mINFO [0;39m [32mo.a.c.c.C.[.[.[/][0;39m - Initializing Spring DispatcherServlet 'dispatcherServlet'
+[36m2025-05-08 19:49:10.843[0;39m [RMI TCP Connection(2)-192.168.1.45] [34mINFO [0;39m [32mo.s.w.s.DispatcherServlet[0;39m - Initializing Servlet 'dispatcherServlet'
+[36m2025-05-08 19:49:10.844[0;39m [RMI TCP Connection(2)-192.168.1.45] [34mINFO [0;39m [32mo.s.w.s.DispatcherServlet[0;39m - Completed initialization in 1 ms
+[36m2025-05-08 19:49:13.184[0;39m [SpringApplicationShutdownHook] [34mINFO [0;39m [32mo.s.b.w.e.t.GracefulShutdown[0;39m - Commencing graceful shutdown. Waiting for active requests to complete
+[36m2025-05-08 19:49:13.325[0;39m [tomcat-shutdown] [34mINFO [0;39m [32mo.s.b.w.e.t.GracefulShutdown[0;39m - Graceful shutdown complete
